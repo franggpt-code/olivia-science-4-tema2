@@ -22,8 +22,8 @@ body {
   margin: 0;
   font-family: 'Outfit', 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #1e293b;
-  background: #fdfcf7;
-  background: linear-gradient(135deg, #f0fdf4 0%, #f0fdfa 40%, #fefce8 100%);
+  background-color: #f0fdf4;
+  background-image: linear-gradient(135deg, #f0fdf4 0%, #f0fdfa 40%, #fefce8 100%);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
@@ -39,6 +39,10 @@ body {
   box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
   border: 2px solid #e2e8f0;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-playful:hover {
+  border-color: #cbd5e1;
 }
 
 /* =============================================================================
@@ -114,6 +118,17 @@ body {
   transform: translateY(-2px);
 }
 
+.hero-deco-flower {
+  position: absolute;
+  right: -20px;
+  bottom: -20px;
+  color: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  user-select: none;
+  font-size: 8rem;
+  line-height: 1;
+}
+
 /* =============================================================================
    CABECERA FIJA Y SÓLIDA (PROTECCIÓN CONTRA SUPERPOSICIÓN DE CONTENIDO)
    ============================================================================= */
@@ -141,12 +156,17 @@ main.app-main {
   padding-bottom: 3.5rem !important;
 }
 
-.card-playful:hover {
-  border-color: #cbd5e1;
+section,
+.card-playful,
+.svg-interactive-part {
+  scroll-margin-top: 130px;
 }
 
-/* Botones Bouncy Táctiles para Niños */
-.btn-bouncy {
+/* =============================================================================
+   BOTONES TÁCTILES Y OPCIONES INTERACTIVAS
+   ============================================================================= */
+.btn-bouncy,
+.btn-bounce {
   position: relative;
   transition: all 0.15s ease;
   user-select: none;
@@ -158,12 +178,20 @@ main.app-main {
   cursor: pointer;
 }
 
-.btn-bouncy:active {
+.btn-bouncy:hover,
+.btn-bounce:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-bouncy:active,
+.btn-bounce:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
 }
 
-.btn-bouncy:disabled {
+.btn-bouncy:disabled,
+.btn-bounce:disabled {
   opacity: 0.55;
   cursor: not-allowed;
   transform: none;
@@ -187,16 +215,16 @@ main.app-main {
   touch-action: manipulation;
 }
 
-.pill-option:hover {
+.pill-option:hover:not(:disabled) {
   border-color: #6ee7b7;
   background-color: #f0fdf4;
   transform: translateY(-2px);
 }
 
 .pill-option.selected {
-  border-color: #059669;
-  background-color: #d1fae5;
-  color: #065f46;
+  border-color: #059669 !important;
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
   box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
 }
 
@@ -210,6 +238,112 @@ main.app-main {
   border-color: #ef4444 !important;
   background-color: #fee2e2 !important;
   color: #991b1b !important;
+}
+
+/* =============================================================================
+   EJERCICIOS ESCRITOS DEL SIMULADOR DE EXAMEN (RELLENAR HUECOS Y CLASIFICAR)
+   ============================================================================= */
+.fill-sentence {
+  font-size: 1.05rem;
+  line-height: 2.25;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.blank-input {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #064e3b;
+  background-color: #ffffff;
+  border: 2px solid #6ee7b7;
+  border-radius: 0.75rem;
+  min-width: 120px;
+  max-width: 220px;
+  text-align: center;
+  transition: all 0.2s ease;
+  vertical-align: middle;
+  margin: 0.2rem 0.3rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.blank-input:focus {
+  background-color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  outline: none;
+}
+
+.blank-input.filled {
+  background-color: #ecfdf5;
+  border-color: #10b981;
+}
+
+.word-bank-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
+  background-color: #ffffff;
+  border: 2px solid #a7f3d0;
+  color: #065f46;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.word-bank-chip:hover {
+  background-color: #d1fae5;
+  border-color: #34d399;
+  transform: translateY(-2px);
+}
+
+.word-bank-chip:active {
+  transform: scale(0.95);
+}
+
+.classify-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 2px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.classify-btn:hover {
+  border-color: #34d399;
+  color: #065f46;
+  background-color: #ecfdf5;
+}
+
+.classify-btn.selected {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+  border-color: #047857 !important;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3);
+}
+
+/* Ordenación de Fotosíntesis */
+.photo-step-card {
+  border: 2px solid #e2e8f0;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  transition: all 0.2s ease;
+}
+.photo-step-card:hover {
+  border-color: #6ee7b7;
+  background-color: #f0fdf4;
 }
 
 /* Miniaturas de clasificación Drag & Drop / Arcade */
@@ -227,24 +361,49 @@ main.app-main {
   box-shadow: inset 0 0 15px rgba(5, 150, 105, 0.1);
 }
 
-/* Gráfico Botánico Interactivo SVG */
-.botanical-part {
+/* =============================================================================
+   GRÁFICOS BOTÁNICOS INTERACTIVOS SVG
+   ============================================================================= */
+.botanical-part,
+.svg-interactive-part {
   cursor: pointer;
   transition: all 0.25s ease;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.botanical-part:hover {
+.botanical-part:hover,
+.svg-interactive-part:hover {
   filter: drop-shadow(0 0 8px rgba(5, 150, 105, 0.6));
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
-.botanical-part.active {
+.botanical-part.active,
+.svg-interactive-part.active {
+  filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.85));
+}
+
+.svg-interactive-part.active path,
+.svg-interactive-part.active ellipse,
+.svg-interactive-part.active circle,
+.svg-interactive-part.active rect:not(.hit-area),
+.svg-interactive-part.active polygon {
   stroke: #d97706 !important;
   stroke-width: 3px !important;
-  filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.7));
 }
 
-/* Animaciones */
+/* =============================================================================
+   ANIMACIONES Y SCROLLBAR
+   ============================================================================= */
+@keyframes popIn {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
 @keyframes pulseGlow {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.05); opacity: 0.9; }
@@ -263,7 +422,14 @@ main.app-main {
   animation: floatBounce 3s infinite ease-in-out;
 }
 
-/* Scrollbar personalizado */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -280,15 +446,166 @@ main.app-main {
 }
 
 /* =============================================================================
-   ESTILOS DE IMPRESIÓN (DIPLOMA Y GUÍA DE REPASO)
+   POLYFILL COMPLETO DE UTILIDADES TAILWIND v3 PARA TAILWIND v2.2.19
+   Garantiza colores, gradientes, flex-shrink y utilidades en toda la SPA
+   ============================================================================= */
+.shrink-0 { flex-shrink: 0 !important; }
+.shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important; }
+.selection\:bg-emerald-200 ::selection { background-color: #a7f3d0; }
+.selection\:bg-emerald-200::selection { background-color: #a7f3d0; }
+.group:hover .group-hover\:scale-110 { transform: scale(1.1) !important; }
+.text-\[9px\] { font-size: 9px !important; line-height: 12px !important; }
+.min-w-\[150px\] { min-width: 150px !important; }
+.bottom-\[-20px\] { bottom: -20px !important; }
+.right-\[-20px\] { right: -20px !important; }
+.text-white\/10 { color: rgba(255, 255, 255, 0.12) !important; }
+.bg-white\/20 { background-color: rgba(255, 255, 255, 0.2) !important; }
+
+/* SLATE */
+.bg-slate-50 { background-color: #f8fafc !important; }
+.bg-slate-100 { background-color: #f1f5f9 !important; }
+.bg-slate-200 { background-color: #e2e8f0 !important; }
+.bg-slate-800 { background-color: #1e293b !important; }
+.bg-slate-900 { background-color: #0f172a !important; }
+.hover\:bg-slate-50:hover { background-color: #f8fafc !important; }
+.hover\:bg-slate-100:hover { background-color: #f1f5f9 !important; }
+.hover\:bg-slate-200:hover { background-color: #e2e8f0 !important; }
+.hover\:bg-slate-900:hover { background-color: #0f172a !important; }
+.text-slate-400 { color: #94a3b8 !important; }
+.text-slate-500 { color: #64748b !important; }
+.text-slate-600 { color: #475569 !important; }
+.text-slate-700 { color: #334155 !important; }
+.text-slate-800 { color: #1e293b !important; }
+.text-slate-900 { color: #0f172a !important; }
+.text-slate-950 { color: #020617 !important; }
+.border-slate-100 { border-color: #f1f5f9 !important; }
+.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-300 { border-color: #cbd5e1 !important; }
+.border-slate-400 { border-color: #94a3b8 !important; }
+
+/* EMERALD */
+.bg-emerald-50 { background-color: #ecfdf5 !important; }
+.bg-emerald-50\/50 { background-color: rgba(236, 253, 245, 0.5) !important; }
+.bg-emerald-50\/40 { background-color: rgba(236, 253, 245, 0.4) !important; }
+.bg-emerald-100 { background-color: #d1fae5 !important; }
+.bg-emerald-200 { background-color: #a7f3d0 !important; }
+.bg-emerald-600 { background-color: #059669 !important; }
+.bg-emerald-700 { background-color: #047857 !important; }
+.hover\:bg-emerald-50:hover { background-color: #ecfdf5 !important; }
+.hover\:bg-emerald-50\/50:hover { background-color: rgba(236, 253, 245, 0.5) !important; }
+.hover\:bg-emerald-100:hover { background-color: #d1fae5 !important; }
+.hover\:bg-emerald-700:hover { background-color: #047857 !important; }
+.text-emerald-500 { color: #10b981 !important; }
+.text-emerald-600 { color: #059669 !important; }
+.text-emerald-700 { color: #047857 !important; }
+.text-emerald-800 { color: #065f46 !important; }
+.text-emerald-900 { color: #064e3b !important; }
+.text-emerald-950 { color: #022c22 !important; }
+.hover\:text-emerald-700:hover { color: #047857 !important; }
+.hover\:text-emerald-800:hover { color: #065f46 !important; }
+.border-emerald-100 { border-color: #d1fae5 !important; }
+.border-emerald-200 { border-color: #a7f3d0 !important; }
+.border-emerald-300 { border-color: #6ee7b7 !important; }
+.border-emerald-500 { border-color: #10b981 !important; }
+.border-emerald-600 { border-color: #059669 !important; }
+.focus\:border-emerald-600:focus { border-color: #059669 !important; }
+.border-emerald-700 { border-color: #047857 !important; }
+.hover\:border-emerald-300:hover { border-color: #6ee7b7 !important; }
+.hover\:border-emerald-400:hover { border-color: #34d399 !important; }
+.hover\:border-emerald-500:hover { border-color: #10b981 !important; }
+
+/* TEAL */
+.bg-teal-50 { background-color: #f0fdfa !important; }
+.bg-teal-100 { background-color: #ccfbf1 !important; }
+.bg-teal-600 { background-color: #0d9488 !important; }
+.hover\:bg-teal-700:hover { background-color: #0f766e !important; }
+.text-teal-700 { color: #0f766e !important; }
+.text-teal-800 { color: #115e59 !important; }
+.border-teal-200 { border-color: #99f6e4 !important; }
+.hover\:border-teal-400:hover { border-color: #2dd4bf !important; }
+.hover\:border-teal-500:hover { border-color: #14b8a6 !important; }
+
+/* AMBER */
+.bg-amber-50 { background-color: #fffbeb !important; }
+.bg-amber-50\/50 { background-color: rgba(255, 251, 235, 0.5) !important; }
+.bg-amber-100 { background-color: #fef3c7 !important; }
+.bg-amber-200 { background-color: #fde68a !important; }
+.bg-amber-500 { background-color: #f59e0b !important; }
+.bg-amber-800 { background-color: #92400e !important; }
+.bg-amber-900 { background-color: #78350f !important; }
+.text-amber-600 { color: #d97706 !important; }
+.text-amber-700 { color: #b45309 !important; }
+.text-amber-800 { color: #92400e !important; }
+.text-amber-900 { color: #78350f !important; }
+.text-amber-950 { color: #451a03 !important; }
+.border-amber-200 { border-color: #fde68a !important; }
+.border-amber-300 { border-color: #fcd34d !important; }
+.hover\:border-amber-400:hover { border-color: #fbbf24 !important; }
+
+/* ROSE */
+.bg-rose-50 { background-color: #fff1f2 !important; }
+.bg-rose-50\/50 { background-color: rgba(255, 241, 242, 0.5) !important; }
+.bg-rose-100 { background-color: #ffe4e6 !important; }
+.bg-rose-200 { background-color: #fecdd3 !important; }
+.text-rose-600 { color: #e11d48 !important; }
+.text-rose-700 { color: #be123c !important; }
+.text-rose-800 { color: #9f1239 !important; }
+.text-rose-900 { color: #881337 !important; }
+.border-rose-200 { border-color: #fecdd3 !important; }
+.border-rose-300 { border-color: #fda4af !important; }
+.border-rose-500 { border-color: #f43f5e !important; }
+
+/* SKY, ORANGE, LIME, PINK */
+.bg-sky-100 { background-color: #e0f2fe !important; }
+.text-sky-600 { color: #0284c7 !important; }
+.hover\:border-sky-400:hover { border-color: #38bdf8 !important; }
+.bg-orange-500 { background-color: #f97316 !important; }
+.bg-lime-600 { background-color: #65a30d !important; }
+.text-pink-950 { color: #500724 !important; }
+.hover\:border-pink-400:hover { border-color: #f472b6 !important; }
+.hover\:border-purple-400:hover { border-color: #c084fc !important; }
+
+/* GRADIENTES COMPATIBLES */
+.from-emerald-50 { --tw-gradient-from: #ecfdf5 !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(236, 253, 245, 0)) !important; }
+.from-emerald-500 { --tw-gradient-from: #10b981 !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(16, 185, 129, 0)) !important; }
+.from-emerald-600 { --tw-gradient-from: #059669 !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(5, 150, 105, 0)) !important; }
+.to-teal-50 { --tw-gradient-to: #f0fdfa !important; }
+.to-teal-500 { --tw-gradient-to: #14b8a6 !important; }
+.to-teal-600 { --tw-gradient-to: #0d9488 !important; }
+.from-amber-50 { --tw-gradient-from: #fffbeb !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255, 251, 235, 0)) !important; }
+.from-amber-50\/60 { --tw-gradient-from: rgba(255, 251, 235, 0.6) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255, 251, 235, 0)) !important; }
+.from-amber-500 { --tw-gradient-from: #f59e0b !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(245, 158, 11, 0)) !important; }
+.to-yellow-500 { --tw-gradient-to: #eab308 !important; }
+.to-emerald-50 { --tw-gradient-to: #ecfdf5 !important; }
+.to-emerald-50\/60 { --tw-gradient-to: rgba(236, 253, 245, 0.6) !important; }
+.from-pink-50 { --tw-gradient-from: #fdf2f8 !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(253, 242, 248, 0)) !important; }
+.to-rose-50 { --tw-gradient-to: #fff1f2 !important; }
+
+/* =============================================================================
+   ESTILOS DE IMPRESIÓN (DIPLOMA Y ESQUEMAS)
    ============================================================================= */
 @media print {
   body {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  .no-print {
+  .no-print,
+  header,
+  nav,
+  footer,
+  .btn-bouncy,
+  .btn-bounce {
     display: none !important;
+  }
+  main.app-main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .card-playful {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .print-only {
     display: block !important;

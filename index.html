@@ -22,14 +22,14 @@
 <body class="flex flex-col min-h-screen text-slate-800 antialiased selection:bg-emerald-200">
 
   <!-- =========================================================================
-       CABECERA PRINCIPAL (NAVBAR)
+       CABECERA PRINCIPAL (NAVBAR SÓLIDA Y PROTEGIDA)
        ========================================================================= -->
   <header class="app-header no-print sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       
       <!-- Logo y Marca -->
       <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('home')">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-2xl shadow-md text-white">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-2xl shadow-md text-white shrink-0">
           🌿
         </div>
         <div>
@@ -52,8 +52,8 @@
         <button onclick="app.navigate('chuleta')" id="nav-chuleta" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-emerald-50 transition-colors">📖 Esquemas</button>
       </nav>
 
-      <!-- Controles de Audio, Estrellas y Perfil -->
-      <div class="flex items-center gap-2">
+      <!-- Controles de Audio y Estrellas -->
+      <div class="flex items-center gap-2 shrink-0">
         <!-- Contador de Estrellas -->
         <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full text-amber-700 font-black text-sm shadow-xs">
           <span class="text-base">⭐</span>
@@ -61,12 +61,12 @@
         </div>
 
         <!-- Botón Voz Lectora -->
-        <button onclick="app.toggleVoice()" id="btn-voice" class="w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors" title="Activar/Desactivar lectura en voz alta">
+        <button onclick="app.toggleVoice()" id="btn-voice" class="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors" title="Activar/Desactivar lectura automática en voz alta">
           🗣️
         </button>
 
         <!-- Botón Sonidos -->
-        <button onclick="app.toggleSound()" id="btn-sound" class="w-9 h-9 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors" title="Activar/Desactivar efectos de sonido">
+        <button onclick="app.toggleSound()" id="btn-sound" class="w-9 h-9 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors" title="Activar/Desactivar efectos de sonido">
           🔊
         </button>
       </div>
@@ -75,13 +75,13 @@
 
     <!-- Barra de Navegación Móvil Inferior -->
     <div class="mobile-subnav md:hidden flex overflow-x-auto gap-2 px-4 py-2.5 border-t border-slate-200 bg-slate-50 text-xs font-bold scrollbar-none">
-      <button onclick="app.navigate('home')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">🏠 Inicio</button>
-      <button onclick="app.navigate('misiones')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">🌱 Misiones</button>
-      <button onclick="app.navigate('examen')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">🏆 Examen</button>
-      <button onclick="app.navigate('express')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">⚡ Express</button>
-      <button onclick="app.navigate('arcade')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">🕹️ Arcade</button>
-      <button onclick="app.navigate('laboratorio')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">🔬 Explorador</button>
-      <button onclick="app.navigate('chuleta')" class="whitespace-nowrap px-3 py-1 rounded-lg bg-white border border-slate-200 shadow-xs">📖 Esquemas</button>
+      <button onclick="app.navigate('home')" id="mnav-home" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">🏠 Inicio</button>
+      <button onclick="app.navigate('misiones')" id="mnav-misiones" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">🌱 Misiones</button>
+      <button onclick="app.navigate('examen')" id="mnav-examen" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">🏆 Examen</button>
+      <button onclick="app.navigate('express')" id="mnav-express" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">⚡ Express</button>
+      <button onclick="app.navigate('arcade')" id="mnav-arcade" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">🕹️ Arcade</button>
+      <button onclick="app.navigate('laboratorio')" id="mnav-laboratorio" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">🔬 Explorador</button>
+      <button onclick="app.navigate('chuleta')" id="mnav-chuleta" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shadow-xs">📖 Esquemas</button>
     </div>
   </header>
 
@@ -106,7 +106,7 @@
             ¡Hola, <span id="home-student-name">Olivia</span>! 👋🌿
           </h2>
           <p class="hero-p mb-6">
-            Bienvenida a tu entrenador de <strong>Science · Tema 2: «La vida de las plantas»</strong>. Aprende jugando cómo respiran las hojas, las partes de la flor, el viaje de las savias y saca un 10 en tu control de Santillana.
+            Bienvenida a tu entrenador de <strong>Science · Tema 2: «La vida de las plantas»</strong>. Aprende jugando cómo respiran las hojas, las partes de la flor, el viaje de las savias y saca un 10 en tu control.
           </p>
           <div class="flex flex-wrap gap-3">
             <button onclick="app.navigate('misiones')" class="btn-bounce hero-btn-primary px-6 py-3 rounded-2xl text-sm">
@@ -118,8 +118,8 @@
           </div>
         </div>
 
-        <!-- Decoración Floral SVG -->
-        <div class="absolute right-[-20px] bottom-[-20px] text-white/10 pointer-events-none select-none text-9xl">
+        <!-- Decoración Floral -->
+        <div class="hero-deco-flower">
           🌸
         </div>
       </div>
@@ -173,47 +173,90 @@
       <div class="card-playful p-4 bg-white border border-slate-200">
         <div class="flex justify-between items-center text-xs font-bold text-slate-600 mb-1.5">
           <span>Camino hacia el Diploma Oficial de Botánica</span>
-          <span class="text-emerald-600 font-black">5 Misiones + Examen</span>
+          <span class="text-emerald-600 font-black">5 Misiones + Simulador</span>
         </div>
         <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden p-0.5">
           <div id="home-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- Accesos Rápidos Modulares -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Accesos Rápidos Modulares (6 Tarjetas para todos los módulos) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         
-        <!-- Misiones -->
+        <!-- 1. Misiones -->
         <div onclick="app.navigate('misiones')" class="card-playful p-6 cursor-pointer hover:border-emerald-400 bg-white group">
           <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
             🎒
           </div>
           <h3 class="text-xl font-black text-slate-900 mb-2">Misiones por Temas</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            5 entrenamientos guiados con retroalimentación inmediata: anatomía, fotosíntesis, flores, clasificación y frutos.
+            5 entrenamientos guiados con explicaciones inmediatas: anatomía, fotosíntesis, flores, clasificación y frutos.
           </p>
         </div>
 
-        <!-- Examen Oficial -->
+        <!-- 2. Simulador de Examen -->
         <div onclick="app.navigate('examen')" class="card-playful p-6 cursor-pointer hover:border-teal-400 bg-white group">
           <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
             📝
           </div>
           <h3 class="text-xl font-black text-slate-900 mb-2">Simulador de Examen</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Prueba A (Caso práctico en la Sierra) y Prueba B (Conceptos clave) para evaluar tu nivel y ganar el diploma.
+            Prueba A y Prueba B combinando rellenar huecos, respuestas escritas, clasificación y test de razonamiento.
           </p>
         </div>
 
-        <!-- Arcade y Laboratorio -->
+        <!-- 3. Desafío Express -->
+        <div onclick="app.navigate('express')" class="card-playful p-6 cursor-pointer hover:border-amber-400 bg-white group">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+            ⚡
+          </div>
+          <h3 class="text-xl font-black text-slate-900 mb-2">Desafío Express</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Tandas rápidas de 10 preguntas aleatorias con opciones mezcladas para entrenar tu agilidad mental y racha.
+          </p>
+        </div>
+
+        <!-- 4. Arcade Botánico -->
         <div onclick="app.navigate('arcade')" class="card-playful p-6 cursor-pointer hover:border-pink-400 bg-white group">
           <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
             🕹️
           </div>
-          <h3 class="text-xl font-black text-slate-900 mb-2">Arcade y Explorador</h3>
+          <h3 class="text-xl font-black text-slate-900 mb-2">Arcade Botánico (45s)</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Clasifica a toda velocidad plantas, frutos y tallos, o toca las partes interactivas de la flor y de la planta.
+            Contrarreloj de 45 segundos clasificando plantas, frutos y tallos, además del reto «Ordena la Fotosíntesis».
           </p>
+        </div>
+
+        <!-- 5. Explorador Anatómico -->
+        <div onclick="app.navigate('laboratorio')" class="card-playful p-6 cursor-pointer hover:border-sky-400 bg-white group">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+            🔬
+          </div>
+          <h3 class="text-xl font-black text-slate-900 mb-2">Explorador Anatómico</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Toca directamente las partes de la planta y la flor en ilustraciones interactivas para descubrir sus secretos.
+          </p>
+        </div>
+
+        <!-- 6. Esquemas y Diploma -->
+        <div class="card-playful p-6 bg-white hover:border-purple-400 flex flex-col justify-between">
+          <div onclick="app.navigate('chuleta')" class="cursor-pointer group">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+              📖
+            </div>
+            <h3 class="text-xl font-black text-slate-900 mb-2">Esquemas y Diploma</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Repasa los 5 bloques resumidos antes del control e imprime tu Diploma de Honor personalizado.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+            <button onclick="app.navigate('chuleta')" class="btn-bouncy px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black">
+              📖 Ver Esquemas
+            </button>
+            <button onclick="app.navigate('diploma')" class="btn-bouncy px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">
+              🎓 Ver Diploma
+            </button>
+          </div>
         </div>
 
       </div>
@@ -256,11 +299,14 @@
       </div>
 
       <!-- Tarjeta Principal de la Pregunta -->
-      <div class="card-playful p-6 sm:p-8 bg-white border-2 border-slate-200">
+      <div id="mission-question-card" class="card-playful p-6 sm:p-8 bg-white border-2 border-slate-200">
         <h3 id="mission-title" class="text-sm font-black text-emerald-700 uppercase tracking-wider mb-2">Misión</h3>
-        <h2 id="mission-question-text" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug mb-6">
+        <h2 id="mission-question-text" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug mb-3">
           Pregunta interactiva
         </h2>
+        <button id="mission-speak-btn" onclick="app.speakCurrentMission()" class="mb-6 text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+          🗣️ Escuchar pregunta
+        </button>
 
         <!-- Contenedor de opciones -->
         <div id="mission-options-container" class="space-y-3">
@@ -277,10 +323,15 @@
         </div>
       </div>
 
+      <!-- Tarjeta Integrada de Resumen al Completar la Misión -->
+      <div id="mission-summary-box" class="hidden">
+        <!-- Inyectado por app.js -->
+      </div>
+
     </section>
 
     <!-- ---------------------------------------------------------------------
-         VISTA 4: SELECTOR DE EXAMEN OFICIAL
+         VISTA 4: SELECTOR DE EXAMEN
          --------------------------------------------------------------------- -->
     <section id="view-examen" class="space-y-6 hidden">
       <div class="text-center max-w-2xl mx-auto mb-8">
@@ -289,7 +340,7 @@
         </div>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">Simulador de Examen</h2>
         <p class="text-sm text-slate-600 font-medium">
-          Elige una de las dos modalidades oficiales de evaluación de 4.º de Primaria para ponerte a prueba y conseguir tu diploma.
+          Elige una de las dos pruebas de evaluación de 4.º de Primaria con preguntas de rellenar huecos, escritura, clasificación y razonamiento.
         </p>
       </div>
 
@@ -303,9 +354,9 @@
               <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-black">Caso Práctico</span>
             </div>
             <h3 class="text-xl font-black text-slate-900 mb-1">Prueba A: Expedición en la Sierra</h3>
-            <p class="text-xs text-emerald-700 font-bold mb-3">10 preguntas competenciales contextualizadas</p>
+            <p class="text-xs text-emerald-700 font-bold mb-3">10 preguntas competenciales (huecos, escritura y test)</p>
             <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Acompaña a Olivia en su cuaderno de campo: identifica los árboles del bosque, el césped, las partes de las flores de jara, musgos en rocas húmedas y el valor ecológico de las plantas.
+              Acompaña a Sofía, Mateo y Olivia en su cuaderno de campo: clasifica tallos y frutos, completa textos de fotosíntesis, escribe partes de la flor y analiza el ecosistema.
             </p>
           </div>
           <button onclick="app.startExam('A')" class="btn-bouncy w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md">
@@ -321,9 +372,9 @@
               <span class="bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full font-black">Rigor Conceptual</span>
             </div>
             <h3 class="text-xl font-black text-slate-900 mb-1">Prueba B: Saberes y Conceptos Clave</h3>
-            <p class="text-xs text-teal-700 font-bold mb-3">10 preguntas de definiciones y procesos</p>
+            <p class="text-xs text-teal-700 font-bold mb-3">10 preguntas de definiciones, escritura y trampas</p>
             <p class="text-sm text-slate-600 leading-relaxed mb-6">
-              Domina la anatomía vegetal, las fases exactas de la fotosíntesis, el cáliz, corola, estambres y pistilo, gimnospermas vs angiospermas y los tipos de frutos.
+              Completa definiciones de raíz, tallo y hojas, escribe las partes de la flor y los grupos vegetales, domina la fotosíntesis y detecta afirmaciones falsas.
             </p>
           </div>
           <button onclick="app.startExam('B')" class="btn-bouncy w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md">
@@ -345,9 +396,14 @@
           <button onclick="app.navigate('examen')" class="btn-bouncy px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-black text-slate-600 hover:bg-slate-50 flex items-center gap-1">
             ⬅️ Salir del Examen
           </button>
-          <span id="exam-q-number" class="text-xs font-black text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
-            Pregunta 1 de 10
-          </span>
+          <div class="flex items-center gap-2">
+            <span id="exam-q-type-badge" class="text-xs font-black text-teal-800 bg-teal-100 px-3 py-1 rounded-full">
+              🎯 Test
+            </span>
+            <span id="exam-q-number" class="text-xs font-black text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
+              Pregunta 1 de 10
+            </span>
+          </div>
         </div>
 
         <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
@@ -356,7 +412,7 @@
 
         <!-- Título del examen -->
         <div>
-          <h2 id="exam-active-title" class="text-xl sm:text-2xl font-black text-slate-900">Prueba Oficial</h2>
+          <h2 id="exam-active-title" class="text-xl sm:text-2xl font-black text-slate-900">Simulador de Examen</h2>
           <p id="exam-active-subtitle" class="text-xs text-emerald-700 font-bold">10 preguntas</p>
         </div>
 
@@ -368,18 +424,35 @@
 
         <!-- Tarjeta de la Pregunta -->
         <div class="card-playful p-6 sm:p-8 bg-white border-2 border-slate-200">
-          <h3 id="exam-q-text" class="text-lg sm:text-xl font-black text-slate-900 leading-snug mb-4">
+          <h3 id="exam-q-text" class="text-lg sm:text-xl font-black text-slate-900 leading-snug mb-3">
             Texto de la pregunta
           </h3>
+
+          <button onclick="app.speakCurrentExamQuestion()" class="mb-4 text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+            🗣️ Escuchar en voz alta
+          </button>
 
           <div id="exam-q-hint-container" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2">
             <span>💡 Pista:</span>
             <span id="exam-q-hint-text"></span>
           </div>
 
-          <!-- Opciones -->
+          <!-- Cuerpo interactivo de la pregunta (huecos, inputs, clasificación o test) -->
           <div id="exam-options-container" class="space-y-3 mb-6">
-            <!-- Opciones inyectadas -->
+            <!-- Renderizado dinámico por app.js -->
+          </div>
+
+          <!-- Aviso opcional si faltan preguntas por completar al entregar -->
+          <div id="exam-incomplete-warning" class="hidden mb-4 p-4 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs sm:text-sm">
+            <p class="font-black mb-2" id="exam-incomplete-text"></p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="app.confirmForceFinishExam()" class="btn-bouncy px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black">
+                ✅ Sí, corregir ahora
+              </button>
+              <button onclick="app.dismissIncompleteWarning()" class="btn-bouncy px-4 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-black">
+                ✏️ Seguir revisando
+              </button>
+            </div>
           </div>
 
           <!-- Botones de navegación -->
@@ -422,10 +495,13 @@
         </div>
       </div>
 
-      <div class="card-playful p-6 sm:p-8 bg-white border-2 border-slate-200">
-        <h3 id="express-question-text" class="text-lg sm:text-xl font-black text-slate-900 mb-6 leading-snug">
+      <div id="express-question-card" class="card-playful p-6 sm:p-8 bg-white border-2 border-slate-200">
+        <h3 id="express-question-text" class="text-lg sm:text-xl font-black text-slate-900 mb-3 leading-snug">
           Pregunta Express
         </h3>
+        <button onclick="app.speakCurrentExpress()" class="mb-5 text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+          🗣️ Escuchar pregunta
+        </button>
 
         <div id="express-options-container" class="space-y-3">
           <!-- Opciones Express -->
@@ -439,15 +515,19 @@
           </button>
         </div>
       </div>
+
+      <div id="express-summary-box" class="hidden">
+        <!-- Resumen integrado de Desafío Express -->
+      </div>
     </section>
 
     <!-- ---------------------------------------------------------------------
-         VISTA 7: ARCADE BOTÁNICO
+         VISTA 7: ARCADE BOTÁNICO (CONTRARRELOJ 45s + FOTOSÍNTESIS)
          --------------------------------------------------------------------- -->
     <section id="view-arcade" class="space-y-6 hidden">
-      <div class="text-center max-w-xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">🕹️ Clasificador Botánico Express</h2>
-        <p class="text-sm text-slate-600 font-medium">Clasifica a toda velocidad y acumula puntos y rachas botánicas.</p>
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">🕹️ Arcade Botánico</h2>
+        <p class="text-sm text-slate-600 font-medium">Clasifica a contrarreloj en 45 segundos o ordena paso a paso el laboratorio de la fotosíntesis.</p>
       </div>
 
       <!-- Pestañas de Modos de Juego -->
@@ -455,37 +535,20 @@
         <!-- Inyectado por app.js -->
       </div>
 
-      <!-- Marcador de Puntos -->
-      <div class="flex justify-center gap-6 max-w-md mx-auto mb-2 text-sm font-black">
-        <div class="bg-white border border-slate-200 px-4 py-2 rounded-xl flex items-center gap-2 shadow-xs">
-          <span>🏆 Puntos:</span>
-          <span id="arcade-score-val" class="text-emerald-600 text-lg">0</span>
-        </div>
-        <div class="bg-white border border-slate-200 px-4 py-2 rounded-xl flex items-center gap-2 shadow-xs">
-          <span>🔥 Racha:</span>
-          <span id="arcade-streak-val" class="text-amber-600 text-lg">0</span>
-        </div>
-      </div>
-
-      <!-- Tarjeta del Elemento Actual -->
-      <div id="arcade-current-card" class="my-6">
-        <!-- Renderizado dinámicamente -->
-      </div>
-
-      <!-- Botones de Destino de Clasificación -->
-      <div id="arcade-targets-container">
-        <!-- Renderizado dinámicamente -->
+      <!-- Área Principal de Juego Arcade -->
+      <div id="arcade-game-area">
+        <!-- Pantalla inicial, juego 45s, resultados o reto de fotosíntesis -->
       </div>
     </section>
 
     <!-- ---------------------------------------------------------------------
-         VISTA 8: LABORATORIO Y EXPLORADOR ANATÓMICO INTERACTIVO
+         VISTA 8: LABORATORIO Y EXPLORADOR ANATÓMICO INTERACTIVO (CON SVG)
          --------------------------------------------------------------------- -->
     <section id="view-laboratorio" class="space-y-8 hidden">
       
       <div class="text-center max-w-2xl mx-auto">
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">🔬 Explorador Anatómico Interactivo</h2>
-        <p class="text-sm text-slate-600 font-medium">Toca o haz clic sobre cada órgano de la planta y de la flor para descubrir sus secretos.</p>
+        <p class="text-sm text-slate-600 font-medium">Toca o haz clic directamente sobre las partes del dibujo de la planta y de la flor (o en sus botones) para descubrir sus secretos.</p>
       </div>
 
       <!-- Bloque 1: Anatomía de la Planta Completa -->
@@ -495,17 +558,84 @@
           <span>1. Órganos de la Planta Completa</span>
         </h3>
 
-        <!-- Botones de Partes de la Planta -->
-        <div class="flex flex-wrap gap-2 mb-6">
-          <button id="btn-part-leaves" onclick="app.renderAnatomyCard('leaves')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🍃 Hojas Verdes</button>
-          <button id="btn-part-flower" onclick="app.renderAnatomyCard('flower')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌸 Flor y Fruto</button>
-          <button id="btn-part-stem" onclick="app.renderAnatomyCard('stem')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🪵 El Tallo</button>
-          <button id="btn-part-roots" onclick="app.renderAnatomyCard('roots')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌿 Las Raíces</button>
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Ilustración SVG interactiva de la planta -->
+          <div class="bg-emerald-50 rounded-2xl border-2 border-emerald-200 p-4 flex flex-col items-center">
+            <svg viewBox="0 0 260 320" class="w-full max-w-xs h-auto select-none" role="img" aria-label="Diagrama interactivo de las partes de una planta">
+              <!-- Cielo / fondo sutil -->
+              <rect x="0" y="0" width="260" height="225" rx="12" fill="#f0fdf4" pointer-events="none" />
+              <!-- Suelo -->
+              <rect x="0" y="220" width="260" height="100" rx="12" fill="#d97706" fill-opacity="0.22" pointer-events="none" />
+              <line x1="8" y1="220" x2="252" y2="220" stroke="#92400e" stroke-width="3" stroke-linecap="round" pointer-events="none" />
 
-        <!-- Tarjeta de Información Dinámica -->
-        <div id="anatomy-info-card">
-          <!-- Inyectado por app.js -->
+              <!-- RAÍCES (clicables) -->
+              <g id="svg-plant-roots" class="svg-interactive-part" onclick="app.renderAnatomyCard('roots')">
+                <rect class="hit-area" x="50" y="222" width="185" height="90" rx="10" fill="transparent" />
+                <path d="M130 220 C128 245 125 275 130 305" stroke="#92400e" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <path d="M128 238 C105 245 85 262 65 278" stroke="#92400e" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M130 250 C155 258 178 272 198 288" stroke="#92400e" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M127 265 C110 278 96 292 85 304" stroke="#b45309" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M131 272 C148 284 162 296 172 308" stroke="#b45309" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <rect x="155" y="228" width="76" height="22" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+                <text x="193" y="243" text-anchor="middle" font-size="11" font-weight="800" fill="#78350f">Raíces</text>
+              </g>
+
+              <!-- TALLO (clicable) -->
+              <g id="svg-plant-stem" class="svg-interactive-part" onclick="app.renderAnatomyCard('stem')">
+                <rect class="hit-area" x="110" y="88" width="96" height="128" rx="10" fill="transparent" />
+                <path d="M130 220 C130 175 130 130 130 82" stroke="#059669" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <path d="M130 175 C108 164 95 156 80 148" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M130 145 C154 134 168 124 182 115" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <rect x="144" y="168" width="60" height="22" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+                <text x="174" y="183" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Tallo</text>
+              </g>
+
+              <!-- HOJAS (clicables) -->
+              <g id="svg-plant-leaves" class="svg-interactive-part" onclick="app.renderAnatomyCard('leaves')">
+                <!-- Hoja izquierda -->
+                <path d="M82 149 C45 145 34 115 62 104 C85 96 98 128 82 149 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                <path d="M82 149 C72 135 65 122 58 113" stroke="#065f46" stroke-width="1.8" fill="none"/>
+                <!-- Hoja derecha -->
+                <path d="M180 116 C218 110 226 80 198 70 C174 62 164 94 180 116 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                <path d="M180 116 C190 102 196 90 202 80" stroke="#065f46" stroke-width="1.8" fill="none"/>
+                <!-- Etiqueta -->
+                <rect x="18" y="68" width="64" height="22" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <text x="50" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Hojas</text>
+              </g>
+
+              <!-- FLOR Y FRUTO (clicables) -->
+              <g id="svg-plant-flower" class="svg-interactive-part" onclick="app.renderAnatomyCard('flower')">
+                <!-- Pétalos -->
+                <circle cx="130" cy="36" r="16" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                <circle cx="107" cy="52" r="16" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                <circle cx="153" cy="52" r="16" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                <circle cx="115" cy="75" r="16" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                <circle cx="145" cy="75" r="16" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                <!-- Centro floral -->
+                <circle cx="130" cy="56" r="14" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                <!-- Fruto colgante lateral -->
+                <circle cx="96" cy="186" r="11" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+                <path d="M96 175 L108 164" stroke="#047857" stroke-width="2"/>
+                <rect x="172" y="24" width="76" height="22" rx="8" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
+                <text x="210" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#9d174d">Flor / Fruto</text>
+              </g>
+            </svg>
+            <p class="text-xs font-bold text-emerald-800 mt-2">👆 Pulsa cualquier parte del dibujo</p>
+          </div>
+
+          <!-- Botones + Ficha Informativa -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-part-leaves" onclick="app.renderAnatomyCard('leaves')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🍃 Hojas Verdes</button>
+              <button id="btn-part-flower" onclick="app.renderAnatomyCard('flower')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌸 Flor y Fruto</button>
+              <button id="btn-part-stem" onclick="app.renderAnatomyCard('stem')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🪵 El Tallo</button>
+              <button id="btn-part-roots" onclick="app.renderAnatomyCard('roots')" class="plant-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌿 Las Raíces</button>
+            </div>
+
+            <div id="anatomy-info-card">
+              <!-- Inyectado por app.js -->
+            </div>
+          </div>
         </div>
       </div>
 
@@ -516,15 +646,77 @@
           <span>2. Las 4 Partes de una Flor Completa</span>
         </h3>
 
-        <div class="flex flex-wrap gap-2 mb-6">
-          <button id="btn-flower-corolla" onclick="app.renderFlowerPart('corolla')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌺 Corola (Pétalos)</button>
-          <button id="btn-flower-calyx" onclick="app.renderFlowerPart('calyx')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🍃 Cáliz (Sépalos)</button>
-          <button id="btn-flower-stamens" onclick="app.renderFlowerPart('stamens')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌾 Estambres (Polen / Órgano Masculino)</button>
-          <button id="btn-flower-pistil" onclick="app.renderFlowerPart('pistil')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🏺 Pistilo (Ovario y Óvulos / Órgano Femenino)</button>
-        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Ilustración SVG interactiva de una flor -->
+          <div class="bg-pink-50 rounded-2xl border-2 border-pink-200 p-4 flex flex-col items-center">
+            <svg viewBox="0 0 280 260" class="w-full max-w-xs h-auto select-none" role="img" aria-label="Diagrama interactivo de las 4 partes de la flor">
+              <rect x="0" y="0" width="280" height="260" rx="12" fill="#fdf2f8" pointer-events="none" />
+              <!-- Pedúnculo -->
+              <rect x="134" y="195" width="12" height="58" rx="4" fill="#059669" pointer-events="none" />
 
-        <div id="flower-info-card">
-          <!-- Inyectado por app.js -->
+              <!-- COROLA (PÉTALOS) -->
+              <g id="svg-flower-corolla" class="svg-interactive-part" onclick="app.renderFlowerPart('corolla')">
+                <path d="M140 165 C95 150 55 110 75 60 C95 25 135 55 140 110 Z" fill="#f472b6" stroke="#db2777" stroke-width="2.5"/>
+                <path d="M140 165 C185 150 225 110 205 60 C185 25 145 55 140 110 Z" fill="#f472b6" stroke="#db2777" stroke-width="2.5"/>
+                <path d="M140 165 C65 160 40 120 55 95 C75 75 110 115 140 150 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+                <path d="M140 165 C215 160 240 120 225 95 C205 75 170 115 140 150 Z" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+                <rect x="12" y="20" width="96" height="22" rx="8" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
+                <text x="60" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#9d174d">Corola (Pétalos)</text>
+              </g>
+
+              <!-- CÁLIZ (SÉPALOS) -->
+              <g id="svg-flower-calyx" class="svg-interactive-part" onclick="app.renderFlowerPart('calyx')">
+                <path d="M140 198 C110 198 85 180 78 162 C100 166 125 174 140 186 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                <path d="M140 198 C170 198 195 180 202 162 C180 166 155 174 140 186 Z" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                <ellipse cx="140" cy="190" rx="22" ry="11" fill="#059669" stroke="#047857" stroke-width="2"/>
+                <rect x="8" y="196" width="92" height="22" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <text x="54" y="211" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Cáliz (Sépalos)</text>
+              </g>
+
+              <!-- PISTILO (ÓRGANO FEMENINO CENTRAL) -->
+              <g id="svg-flower-pistil" class="svg-interactive-part" onclick="app.renderFlowerPart('pistil')">
+                <!-- Forma de botella central -->
+                <path d="M132 76 C126 76 126 66 140 66 C154 66 154 76 148 76 L146 130 C162 138 164 176 140 178 C116 176 118 138 134 130 Z" fill="#a7f3d0" stroke="#047857" stroke-width="2.5"/>
+                <!-- Óvulos dentro del ovario -->
+                <circle cx="135" cy="154" r="4" fill="#059669"/>
+                <circle cx="145" cy="154" r="4" fill="#059669"/>
+                <circle cx="140" cy="164" r="4" fill="#059669"/>
+                <rect x="92" y="226" width="96" height="22" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
+                <text x="140" y="241" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">Pistilo (Ovario)</text>
+              </g>
+
+              <!-- ESTAMBRES (ÓRGANO MASCULINO CON POLEN) -->
+              <g id="svg-flower-stamens" class="svg-interactive-part" onclick="app.renderFlowerPart('stamens')">
+                <!-- Filamentos izquierdo y derecho -->
+                <path d="M126 154 C105 125 98 98 96 76" stroke="#d97706" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M129 150 C115 122 114 96 112 72" stroke="#d97706" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M154 154 C175 125 182 98 184 76" stroke="#d97706" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <path d="M151 150 C165 122 166 96 168 72" stroke="#d97706" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <!-- Anteras con polen -->
+                <ellipse cx="96" cy="74" rx="8" ry="5" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                <ellipse cx="112" cy="70" rx="8" ry="5" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                <ellipse cx="184" cy="74" rx="8" ry="5" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                <ellipse cx="168" cy="70" rx="8" ry="5" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                <rect x="164" y="20" width="106" height="22" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+                <text x="217" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Estambres (Polen)</text>
+              </g>
+            </svg>
+            <p class="text-xs font-bold text-pink-800 mt-2">👆 Pulsa cada parte de la flor</p>
+          </div>
+
+          <!-- Botones + Ficha Informativa de la Flor -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-flower-corolla" onclick="app.renderFlowerPart('corolla')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌺 Corola (Pétalos)</button>
+              <button id="btn-flower-calyx" onclick="app.renderFlowerPart('calyx')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🍃 Cáliz (Sépalos)</button>
+              <button id="btn-flower-stamens" onclick="app.renderFlowerPart('stamens')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🌾 Estambres (Polen)</button>
+              <button id="btn-flower-pistil" onclick="app.renderFlowerPart('pistil')" class="flower-part-btn btn-bouncy px-4 py-2 rounded-xl border border-slate-200 font-bold text-xs">🏺 Pistilo (Óvulos)</button>
+            </div>
+
+            <div id="flower-info-card">
+              <!-- Inyectado por app.js -->
+            </div>
+          </div>
         </div>
       </div>
 
@@ -534,7 +726,7 @@
          VISTA 9: ESQUEMAS VISUALES / GUÍA DE REPASO
          --------------------------------------------------------------------- -->
     <section id="view-chuleta" class="space-y-6 hidden">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900">📖 Esquemas Visuales de Repaso</h2>
           <p class="text-sm text-slate-600 font-medium">Los 5 bloques fundamentales del libro CLAVES Santillana para repasar antes del control.</p>
@@ -554,15 +746,14 @@
          --------------------------------------------------------------------- -->
     <section id="view-diploma" class="max-w-3xl mx-auto space-y-6 hidden">
       
-      <div class="no-print flex items-center justify-between">
-        <button onclick="app.navigate('home')" class="btn-bouncy px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-black text-slate-600">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+        <button onclick="app.navigate('home')" class="btn-bouncy px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-black text-slate-600">
           ⬅️ Volver al Inicio
         </button>
-        <div class="flex gap-2">
-          <button onclick="app.editStudentName()" class="btn-bouncy px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-black">
-            ✏️ Cambiar Nombre
-          </button>
-          <button onclick="app.printDiploma()" class="btn-bouncy px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="diploma-name-input" class="text-xs font-extrabold text-slate-600">✏️ Nombre:</label>
+          <input id="diploma-name-input" type="text" value="Olivia" maxlength="32" oninput="app.updateStudentName(this.value)" class="px-3 py-1.5 rounded-xl border-2 border-emerald-300 bg-emerald-50 text-emerald-900 text-xs font-black focus:outline-none focus:border-emerald-600" placeholder="Nombre en el diploma...">
+          <button onclick="app.printDiploma()" class="btn-bouncy px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-md">
             🖨️ Imprimir / Guardar PDF
           </button>
         </div>

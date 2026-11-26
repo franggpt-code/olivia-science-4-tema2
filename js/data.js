@@ -12,7 +12,7 @@ const SCIENCE_DATA = {
     unit: 2,
     subject: "Ciencias de la Naturaleza / Science",
     title: "La vida de las plantas",
-    subtitle: "Entrenador Oficial para el Examen de Olivia (4.º de Primaria)",
+    subtitle: "Entrenador de Olivia (4.º de Primaria)",
     author: "Fran Guerrero",
     bookCollection: "CLAVES / Construyendo Mundos (Grazalema-Santillana)"
   },
@@ -463,297 +463,315 @@ const SCIENCE_DATA = {
   ],
 
   // ---------------------------------------------------------------------------
-  // EXÁMENES OFICIALES SIMULADOS (PRUEBAS A Y B DE EVALUACIÓN OFICIAL)
+  // SIMULADOR DE EXAMEN (PRUEBAS A Y B CON PREGUNTAS ESCRITAS, HUECOS Y TEST)
   // ---------------------------------------------------------------------------
   exams: {
-    // PRUEBA A: Caso Práctico Competencial (Expedición de Olivia al Parque Natural)
+    // PRUEBA A: Caso Práctico Competencial (Sofía, Mateo y Olivia en la Sierra)
     testA: {
       id: "test-a",
       name: "Prueba A: La Gran Expedición Botánica en la Sierra",
       badge: "Exploradora de Campo",
-      subtitle: "10 preguntas prácticas basadas en una jornada de estudio en la naturaleza",
-      intro: "Olivia y su clase de 4.º de Primaria han salido de excursión de investigación a la Sierra. Llevan cuaderno de campo, lupa de mano y una guía botánica para analizar los seres vivos del bosque, las orillas del río y el huerto de la granja escuela.",
+      subtitle: "10 preguntas competenciales que combinan clasificación, huecos, escritura y razonamiento",
+      intro: "Sofía, Mateo y Olivia han salido de excursión científica con su clase de 4.º de Primaria por la Sierra. Llevan lupas, cuaderno de campo y bolsas para observar los pinares, las matas aromáticas, el arroyo sombrío y un pequeño huerto ecológico.",
       questions: [
         {
           id: "pa-1",
-          question: "Al llegar al bosque, Olivia observa altos pinos y robles centenarios junto a matas de romero y jara. ¿Qué tipo de tallo comparten todos ellos y cómo se distingue un árbol de un arbusto?",
-          options: [
-            "Todos tienen tallo herbáceo verde; los árboles dan frutos y los arbustos no.",
-            "Todos tienen tallo leñoso (duro y de madera); en el árbol el tronco es alto y se ramifica arriba, mientras que en el arbusto las ramas salen desde la base del suelo.",
-            "Los pinos tienen tallo herbáceo y el romero tiene tronco hueco.",
-            "No tienen tallo, solo hojas directamente unidas a la raíz."
+          type: "classify_inputs",
+          question: "En el sendero del parque, Sofía y Mateo anotan cuatro especies distintas. Escribe o selecciona si cada planta tiene tallo «herbáceo» o «leñoso»:",
+          quickOptions: ["Herbáceo", "Leñoso"],
+          items: [
+            { name: "Amapola silvestre de pétalos rojos", placeholder: "herbáceo o leñoso...", accepted: ["herbáceo", "herbaceo", "tallo herbáceo", "tallo herbaceo"] },
+            { name: "Pino piñonero de 18 metros", placeholder: "herbáceo o leñoso...", accepted: ["leñoso", "lenoso", "tallo leñoso", "tallo lenoso"] },
+            { name: "Romero aromático junto al camino", placeholder: "herbáceo o leñoso...", accepted: ["leñoso", "lenoso", "tallo leñoso", "tallo lenoso"] },
+            { name: "Trigo dorado del sembrado", placeholder: "herbáceo o leñoso...", accepted: ["herbáceo", "herbaceo", "tallo herbáceo", "tallo herbaceo"] }
           ],
-          correct: 1,
-          hint: "Fíjate en dónde nacen las ramas del romero comparado con el pino.",
-          explanation: "¡Muy bien! Tanto el pino (árbol) como el romero (arbusto) tienen tallos leñosos. La diferencia es que los árboles tienen un tronco único y alto que se ramifica a cierta distancia del suelo, y los arbustos se ramifican desde la misma tierra."
+          hint: "Recuerda que tanto los árboles como los arbustos tienen tallos duros de madera.",
+          explanation: "¡Muy bien! Las amapolas y el trigo son hierbas con tallo herbáceo (blando, verde y flexible). Tanto los pinos (árboles) como el romero (arbusto) poseen tallo leñoso."
         },
         {
           id: "pa-2",
-          question: "La patrulla de Olivia se sienta a descansar junto al césped y unas amapolas silvestres. ¿Qué tipo de tallo tienen estas pequeñas plantas y qué características presenta?",
+          type: "multiple_choice",
+          question: "Mateo señala un roble gigante y una mata de romero y pregunta: «Si ambos tienen tallo leñoso, ¿qué los diferencia?» Elige la explicación correcta:",
           options: [
-            "Tallo leñoso, rígido y grueso con corteza marrón.",
-            "Tallo herbáceo, que es delgado, flexible, blando y de color verde.",
-            "Tallo subterráneo de madera dura.",
-            "No tienen tallo porque son flores flotantes."
+            "El árbol tiene un tronco alto que se divide en ramas a cierta altura del suelo; el arbusto tiene tallos cortos cuyas ramas salen casi desde la base.",
+            "El árbol tiene hojas todo el año y el arbusto nunca tiene hojas.",
+            "El arbusto no tiene raíces y el árbol sí.",
+            "El árbol es siempre una gimnosperma y el arbusto es un helecho."
           ],
-          correct: 1,
-          hint: "Piensa en lo fácil que se dobla una brizna de hierba sin romperse.",
-          explanation: "¡Exacto! El césped, el trébol y las amapolas poseen tallo herbáceo: es blando, verde y flexible, permitiendo a la planta crecer rápidamente con la luz."
+          correct: 0,
+          hint: "Fíjate a qué altura del suelo empiezan a salir las ramas.",
+          explanation: "¡Exacto! La gran diferencia entre árbol y arbusto está en su tronco: el árbol presenta un tronco único alto que se ramifica arriba, mientras que el arbusto se ramifica muy cerca del suelo."
         },
         {
           id: "pa-3",
-          question: "Durante el almuerzo en la granja escuela, les sirven una ensalada con zanahorias ralladas, lechuga, tomates y espárragos. ¿A qué partes de la planta corresponde cada alimento?",
-          options: [
-            "Zanahoria (raíz), lechuga (hojas), tomate (fruto) y espárrago (tallo).",
-            "Zanahoria (fruto), lechuga (tallo), tomate (semilla) y espárrago (raíz).",
-            "Todos ellos son frutos carnosos de árbol.",
-            "Zanahoria (flor), lechuga (raíz), tomate (hoja) y espárrago (fruto)."
+          type: "fill_blanks",
+          question: "Al visitar el huerto ecológico, recogen zanahorias, apio y espinacas. Completa las funciones de estas partes de la planta:",
+          template: "La zanahoria es la {0} de la planta, encargada de sujetarla al terreno y absorber agua y sales minerales. El apio es un {1} que sostiene la planta y transporta la savia. Y las espinacas son las {2}, donde se fabrica el alimento.",
+          blanks: [
+            { placeholder: "parte...", accepted: ["raíz", "raiz", "la raíz", "la raiz"] },
+            { placeholder: "parte...", accepted: ["tallo", "el tallo"] },
+            { placeholder: "parte...", accepted: ["hojas", "las hojas", "hoja"] }
           ],
-          correct: 0,
-          hint: "La zanahoria crece enterrada, la lechuga son hojas verdes y el tomate contiene semillas en su interior.",
-          explanation: "¡Excelente conocimiento! Nos alimentamos de distintas partes de las plantas: la zanahoria es una raíz de reserva, la lechuga son hojas, el espárrago es el tallo tierno y el tomate es el fruto."
+          wordBank: ["raíz", "tallo", "hojas", "flor", "semilla", "espora"],
+          hint: "Piensa qué parte crece bajo tierra, cuál sostiene erguida a la planta y cuál hace de cocina.",
+          explanation: "¡Excelente! Comemos distintas partes vegetales: la raíz (zanahoria) fija y absorbe, el tallo (apio) sostiene y transporta, y las hojas (espinacas) elaboran el alimento."
         },
         {
           id: "pa-4",
-          question: "El monitor de ciencias les pregunta cómo logra un árbol de 20 metros alimentar a sus hojas más altas a pleno sol. ¿Cuál es el orden correcto de la nutrición vegetal?",
-          options: [
-            "1. Absorción de savia bruta en las raíces -> 2. Transporte por el tallo -> 3. Fotosíntesis en hojas -> 4. Reparto de savia elaborada por toda la planta.",
-            "1. Las hojas absorben tierra -> 2. El fruto fabrica savia bruta -> 3. Las raíces expulsan oxígeno -> 4. Se secan las ramas.",
-            "1. La savia elaborada entra por las flores -> 2. Se convierte en savia bruta en el tronco -> 3. Las hojas descansan.",
-            "1. El sol calienta la madera -> 2. Se forman piñas -> 3. Las raíces beben savia elaborada."
+          type: "fill_blanks",
+          question: "Sofía observa un roble bañándose en la luz del sol y explica en su cuaderno cómo fabrica su alimento. Rellena los huecos del proceso:",
+          template: "Las raíces absorben agua y sales minerales formando la {0}. Esta sube por el tallo hasta las hojas, donde la sustancia verde llamada {1} atrapa la luz solar. Allí ocurre la {2}, transformándola en savia elaborada y liberando {3} al aire.",
+          blanks: [
+            { placeholder: "savia...", accepted: ["savia bruta", "la savia bruta"] },
+            { placeholder: "pigmento...", accepted: ["clorofila", "la clorofila"] },
+            { placeholder: "proceso...", accepted: ["fotosíntesis", "fotosintesis", "la fotosíntesis", "la fotosintesis"] },
+            { placeholder: "gas...", accepted: ["oxígeno", "oxigeno", "el oxígeno", "el oxigeno", "o2"] }
           ],
-          correct: 0,
-          hint: "El viaje del agua empieza siempre abajo en la tierra con las raíces.",
-          explanation: "¡Perfecto! El ciclo de nutrición empieza con la absorción de agua y sales en la raíz (savia bruta), su ascenso por los vasos del tallo hasta las hojas, la fotosíntesis con luz solar y CO2 para crear savia elaborada, y su posterior distribución a toda la planta."
+          wordBank: ["savia bruta", "clorofila", "fotosíntesis", "oxígeno", "polen", "esporas"],
+          hint: "Primero sube el agua con sales (bruta), la clorofila capta el sol y al final se expulsa el gas que respiramos.",
+          explanation: "¡Impecable! La savia bruta sube hasta las hojas; gracias a la clorofila, la luz solar y el CO2 se produce la fotosíntesis, generando savia elaborada y oxígeno."
         },
         {
           id: "pa-5",
-          question: "Olivia se fija en una flor de jara con cinco grandes pétalos blancos y un montón de filamentos amarillos en el centro. ¿Qué partes de la flor está viendo?",
-          options: [
-            "Los pétalos forman la corola y los filamentos amarillos son los estambres (órganos masculinos con polen).",
-            "Los pétalos son el cáliz y los filamentos amarillos son las raíces aéreas.",
-            "Los pétalos son las semillas y los filamentos amarillos son el ovario.",
-            "Toda la flor es el pistilo femenino."
+          type: "text_input",
+          question: "Con su lupa, Olivia examina una flor silvestre de jara. Escribe el nombre de la parte de la flor que corresponde a cada observación:",
+          inputs: [
+            { label: "Hojas blancas vistosas que forman la corola y atraen insectos", placeholder: "Escribe el nombre...", accepted: ["pétalos", "petalos", "los pétalos", "los petalos", "pétalo", "petalo"] },
+            { label: "Órganos masculinos con polvo amarillo (polen)", placeholder: "Escribe el nombre...", accepted: ["estambres", "los estambres", "estambre"] },
+            { label: "Órgano femenino central en forma de botella con óvulos", placeholder: "Escribe el nombre...", accepted: ["pistilo", "el pistilo"] }
           ],
-          correct: 0,
-          hint: "Los pétalos de colores son la corola y los saquitos con polen amarillo son los estambres.",
-          explanation: "¡De matrícula! La corola está formada por los pétalos llamativos, y esos finos pelitos amarillos coronados con polvo de polen son los estambres, que constituyen la parte masculina de la flor."
+          wordBank: ["pétalos", "estambres", "pistilo", "sépalos", "soros", "frondes"],
+          hint: "La corola tiene pétalos, la parte masculina son los estambres y la femenina es el pistilo.",
+          explanation: "¡De matrícula! Los pétalos forman la corola colorida; los estambres producen el polen en sus anteras; y el pistilo contiene el ovario con los óvulos."
         },
         {
           id: "pa-6",
-          question: "Al caminar por la ribera del río, en una zona sombría y muy húmeda entre las rocas, el grupo encuentra musgos verdes alfombrando una peña y helechos con frondes frondosos. ¿Por qué crecen justamente en ese lugar?",
-          options: [
-            "Porque son plantas sin semillas que se reproducen por esporas y necesitan mucha humedad para vivir y propagarse.",
-            "Porque no soportan el aire fresco y necesitan el agua del río para no quemarse.",
-            "Porque los musgos solo crecen sobre plástico mojado.",
-            "Porque las esporas solo germinan si están sumergidas a diez metros de profundidad."
+          type: "text_input",
+          question: "Junto al arroyo fresco y sombrío encuentran dos grupos de plantas sin flores ni semillas alfombrando las rocas húmedas. Escribe sus nombres y cómo se reproducen:",
+          inputs: [
+            { label: "Plantitas diminutas y sencillas pegadas a las rocas húmedas", placeholder: "Nombre del grupo...", accepted: ["musgos", "musgo", "los musgos"] },
+            { label: "Plantas de hojas grandes divididas (frondes) en la orilla", placeholder: "Nombre del grupo...", accepted: ["helechos", "helecho", "los helechos"] },
+            { label: "Células reproductoras que utilizan en lugar de semillas", placeholder: "Se reproducen por...", accepted: ["esporas", "espora", "las esporas"] }
           ],
-          correct: 0,
-          hint: "Recuerda que no tienen flores ni semillas y dependen del agua ambiental para sus esporas.",
-          explanation: "¡Exacto! Los musgos y los helechos carecen de flores y semillas; dependen de la humedad ambiental para que sus esporas germinen y los musgos, al no tener vasos leñosos, absorben el agua directamente por su superficie."
+          wordBank: ["musgos", "helechos", "esporas", "piñas", "flores", "semillas"],
+          hint: "Son los dos grupos de plantas sin semillas; en el envés de los helechos hay puntitos con esporas.",
+          explanation: "¡Genial! Los musgos y los helechos no producen flores ni semillas; viven en lugares húmedos y umbríos y se reproducen mediante esporas."
         },
         {
           id: "pa-7",
-          question: "En lo alto de la ladera hay un pinar de pino piñonero y unos abetos. ¿A qué grupo de plantas pertenecen y por qué no vemos frutos carnosos en ellos?",
-          options: [
-            "Son gimnospermas: sus semillas no están dentro de un fruto carnoso, sino agrupadas en conos o piñas protectoras.",
-            "Son angiospermas que han perdido sus manzanas por el viento.",
-            "Son musgos gigantes que han crecido durante siglos.",
-            "Son plantas sin semillas que producen esporas en las acículas."
+          type: "classify_inputs",
+          question: "Clasifica estos cuatro árboles de la ruta escribiendo si son «angiosperma» (flores y frutos) o «gimnosperma» (piñas sin fruto):",
+          quickOptions: ["Angiosperma", "Gimnosperma"],
+          items: [
+            { name: "Pino piñonero (con hojas en aguja y piñas)", placeholder: "angiosperma o gimnosperma...", accepted: ["gimnosperma", "gimnospermas"] },
+            { name: "Manzano del huerto (flores blancas y manzanas)", placeholder: "angiosperma o gimnosperma...", accepted: ["angiosperma", "angiospermas"] },
+            { name: "Abeto blanco de montaña (conos leñosos)", placeholder: "angiosperma o gimnosperma...", accepted: ["gimnosperma", "gimnospermas"] },
+            { name: "Almendro en flor (flores rosas y almendras)", placeholder: "angiosperma o gimnosperma...", accepted: ["angiosperma", "angiospermas"] }
           ],
-          correct: 0,
-          hint: "Gimnosperma significa 'semilla desnuda' (en piñas, no en frutos).",
-          explanation: "¡Correctísimo! Los pinos y abetos son gimnospermas. No forman frutos jugosos; sus semillas (como los ricos piñones) se forman protegidas entre las escamas duras de las piñas."
+          hint: "Si forma piñas y no frutos verdaderos es gimnosperma; si tiene flores completas y frutos es angiosperma.",
+          explanation: "¡Perfecto! El pino y el abeto son gimnospermas (semillas en piñas). El manzano y el almendro son angiospermas porque sus semillas maduran dentro de un fruto."
         },
         {
           id: "pa-8",
-          question: "Para merendar, Olivia y sus compañeros comen manzanas y un puñado de nueces. ¿Cómo clasificarías ambos frutos?",
-          options: [
-            "La manzana es un fruto carnoso (jugoso con mucha agua) y la nuez es un fruto seco (cáscara dura y leñosa con poca agua).",
-            "Ambos son frutos secos porque se pueden llevar en la mochila.",
-            "La manzana es un tubérculo y la nuez es una espora.",
-            "La manzana es un fruto seco y la nuez es carnosa."
+          type: "classify_inputs",
+          question: "En la merienda sacan varios frutos de sus mochilas. Escribe o selecciona si cada fruto es «carnoso» o «seco»:",
+          quickOptions: ["Carnoso", "Seco"],
+          items: [
+            { name: "Manzana roja jugosa", placeholder: "carnoso o seco...", accepted: ["carnoso", "carnosos", "fruto carnoso"] },
+            { name: "Nuez con cáscara leñosa dura", placeholder: "carnoso o seco...", accepted: ["seco", "secos", "fruto seco"] },
+            { name: "Melocotón tierno y dulce", placeholder: "carnoso o seco...", accepted: ["carnoso", "carnosos", "fruto carnoso"] },
+            { name: "Almendra con poca agua en su interior", placeholder: "carnoso o seco...", accepted: ["seco", "secos", "fruto seco"] }
           ],
-          correct: 0,
-          hint: "Piensa en el jugo de la manzana al morderla frente a la cáscara dura de la nuez.",
-          explanation: "¡Brillante! Los frutos carnosos, como la manzana, tienen abundante pulpa tierna y agua. Los frutos secos, como la nuez o la almendra, tienen paredes leñosas y secas."
+          hint: "Carnoso = pulpa tierna con mucha agua; Seco = paredes duras y muy poca agua.",
+          explanation: "¡Muy bien! La manzana y el melocotón son frutos carnosos llenos de agua y pulpa. La nuez y la almendra son frutos secos de paredes duras."
         },
         {
           id: "pa-9",
-          question: "El guarda forestal les explica que tras un incendio en un monte cercano, el suelo quedó expuesto a las lluvias y se produjeron desprendimientos de tierra. ¿Qué beneficio de las plantas se perdió?",
+          type: "multiple_choice",
+          question: "El guarda forestal les muestra una ladera que sufrió un incendio el año pasado y explica que la lluvia está arrastrando la tierra. ¿Qué función vital de las plantas se perdió?",
           options: [
-            "La sujeción del terreno que aportan las raíces para evitar la erosión del suelo.",
-            "El color verde de las piedras.",
-            "El calor del invierno en el bosque.",
-            "La luz que desprenden las hojas de noche."
+            "La sujeción del terreno mediante la red de raíces, que evita la erosión del suelo.",
+            "El brillo verde de las rocas del río.",
+            "La capacidad de los árboles para producir sal mineral.",
+            "La evaporación de los estambres durante la noche."
           ],
           correct: 0,
-          hint: "Las raíces de miles de plantas forman una red subterránea que retiene la tierra fértil.",
-          explanation: "¡Fundamental para el medio ambiente! Las raíces de las plantas sujetan el suelo como una red natural. Cuando desaparecen por talas o fuegos, las lluvias arrastran la tierra fértil provocando graves problemas de erosión y desprendimientos."
+          hint: "Piensa en la red subterránea que forman las raíces bajo el bosque.",
+          explanation: "¡Fundamental! Las raíces de árboles y arbustos sujetan la tierra fértil como una malla natural; sin vegetación, el agua y el viento erosionan el suelo."
         },
         {
           id: "pa-10",
-          question: "Al final del día, Olivia anota en su cuaderno tres medidas que todas las personas podemos cumplir para proteger las plantas. ¿Cuál de las siguientes es la más acertada?",
+          type: "multiple_choice",
+          question: "Antes de volver al colegio, Mateo y Sofía redactan un decálogo para proteger el reino vegetal. ¿Qué acción es la correcta?",
           options: [
-            "Arrancar las ramas con flores para que no pesen tanto a los árboles.",
-            "No tirar basuras ni vidrios en el bosque para evitar incendios, respetar la flora silvestre sin arrancarla y plantar árboles autóctonos.",
-            "Pintar los troncos de los árboles con purpurina.",
-            "Cortar todos los arbustos para que el césped esté solo."
+            "Arrancar flores silvestres para hacer ramos grandes en cada ruta.",
+            "No abandonar basuras ni vidrios en el monte para evitar incendios, respetar las plantas sin pisarlas y participar en plantaciones de especies autóctonas.",
+            "Talar todos los arbustos secos porque no dan frutos carnosos.",
+            "Regar los helechos del río con refrescos azucarados."
           ],
           correct: 1,
-          hint: "Cuidar los bosques evitando incendios y respetando los seres vivos.",
-          explanation: "¡Magnífica conclusión! Cuidar el medio natural evitando basuras que provoquen incendios, no arrancar plantas silvestres y colaborar en reforestaciones son compromisos esenciales para proteger la biodiversidad vegetal."
+          hint: "El respeto y la prevención de incendios son esenciales.",
+          explanation: "¡Sobresaliente! Cuidar la flora evitando residuos que causen incendios, no arrancar plantas silvestres y reforestar son las medidas clave para proteger los ecosistemas."
         }
       ]
     },
 
-    // PRUEBA B: Conceptos Clave y Definiciones de Rigor Escolar
+    // PRUEBA B: Dominio de Conceptos y Saberes Clave (Equivalente curricular Santillana)
     testB: {
       id: "test-b",
       name: "Prueba B: Dominio de Conceptos y Saberes Clave",
       badge: "Catedrática de Botánica",
-      subtitle: "10 preguntas de precisión conceptual basadas en el libro oficial de Santillana",
-      intro: "Esta prueba evalúa con máxima precisión las definiciones formales, los nombres técnicos de las partes anatómicas y los procesos biológicos de las plantas exigidos en 4.º de Primaria.",
+      subtitle: "10 preguntas de rigor escolar: rellenar definiciones, escribir términos y detectar trampas",
+      intro: "Esta prueba evalúa los saberes esenciales de 4.º de Primaria con el formato real del control: completar definiciones exactas, nombrar órganos, clasificar grupos vegetales y detectar errores.",
       questions: [
         {
           id: "pb-1",
-          question: "La raíz de una planta cumple dos funciones clave. ¿Cuáles son?",
-          options: [
-            "Sujetar la planta al terreno y absorber agua y sales minerales del suelo.",
-            "Fabricar savia elaborada y desprender polen.",
-            "Captar la luz del sol y el dióxido de carbono.",
-            "Proteger las semillas dentro de una cáscara leñosa."
+          type: "fill_blanks",
+          question: "1. Completa las siguientes definiciones sobre las partes de la planta utilizando las palabras del banco de ayuda:",
+          template: "La raíz es la encargada de {0} la planta al terreno y absorber del {1} agua y sales minerales. El tallo se encarga de sostener la planta y {2} el agua y otras sustancias a todas sus partes. Las hojas son las encargadas de {3} el alimento de la planta.",
+          blanks: [
+            { placeholder: "verbo...", accepted: ["sujetar", "fijar", "anclar"] },
+            { placeholder: "lugar...", accepted: ["suelo", "terreno"] },
+            { placeholder: "verbo...", accepted: ["transportar", "llevar", "repartir", "conducir"] },
+            { placeholder: "verbo...", accepted: ["fabricar", "elaborar", "producir", "crear"] }
           ],
-          correct: 0,
-          explanation: "¡Exacto! La raíz ancla la planta a la tierra para que no sea arrastrada y absorbe agua con sales minerales a través de los pelos absorbentes."
+          wordBank: ["sujetar", "suelo", "transportar", "fabricar", "polinizar", "germinar"],
+          explanation: "¡Definición oficial perfecta! Raíz: sujeta y absorbe del suelo; Tallo: sostiene y transporta; Hojas: fabrican el alimento."
         },
         {
           id: "pb-2",
-          question: "¿Cómo se llama el proceso biológico por el cual las hojas transforman la savia bruta en savia elaborada?",
-          options: [
-            "Germinación.",
-            "Fotosíntesis.",
-            "Polinización.",
-            "Erosión."
+          type: "text_input",
+          question: "2. Escribe el nombre de cada parte de la hoja que corresponde a estas definiciones:",
+          inputs: [
+            { label: "Parte ancha y plana de la hoja", placeholder: "Escribe el término...", accepted: ["limbo", "el limbo"] },
+            { label: "Rabillo que une la hoja al tallo o rama", placeholder: "Escribe el término...", accepted: ["peciolo", "pecíolo", "el peciolo", "el pecíolo"] },
+            { label: "Cara inferior de la hoja donde están los estomas", placeholder: "Escribe el término...", accepted: ["envés", "enves", "el envés", "el enves"] }
           ],
-          correct: 1,
-          explanation: "¡Definición perfecta! La fotosíntesis es el proceso mediante el cual las plantas fabrican su propio alimento combinando savia bruta y dióxido de carbono gracias a la energía de la luz solar capturada por la clorofila."
+          wordBank: ["limbo", "peciolo", "envés", "haz", "cáliz", "estambre"],
+          explanation: "Las hojas constan de peciolo (rabillo) y limbo (lámina), cuya cara superior se llama haz y la inferior envés."
         },
         {
           id: "pb-3",
-          question: "Relaciona cada parte de la flor con su descripción formal: ¿Qué es el CÁLIZ?",
-          options: [
-            "La parte más colorida de la flor, formada por los pétalos.",
-            "La base de la flor formada por unas hojitas verdes llamadas sépalos.",
-            "El órgano masculino donde se genera el polen.",
-            "El ovario con los óvulos."
+          type: "fill_blanks",
+          question: "3. Completa cómo se llama el proceso de fabricación del alimento en las plantas, qué sustancia produce y en qué órgano sucede:",
+          template: "El proceso mediante el cual las plantas transforman la savia bruta en {0} gracias a la luz solar y al dióxido de carbono se denomina {1}, y tiene lugar principalmente en las {2}.",
+          blanks: [
+            { placeholder: "savia...", accepted: ["savia elaborada", "la savia elaborada"] },
+            { placeholder: "proceso...", accepted: ["fotosíntesis", "fotosintesis", "la fotosíntesis", "la fotosintesis"] },
+            { placeholder: "órgano...", accepted: ["hojas", "las hojas", "hojas verdes"] }
           ],
-          correct: 1,
-          explanation: "¡Así es! El cáliz es la estructura externa de soporte y protección, constituida por unas hojitas verdes denominadas sépalos."
+          wordBank: ["savia elaborada", "fotosíntesis", "hojas", "savia bruta", "raíces", "polinización"],
+          explanation: "La fotosíntesis ocurre en las hojas y transforma la savia bruta + CO2 + luz solar en savia elaborada."
         },
         {
           id: "pb-4",
-          question: "¿Cuál es el órgano MASCULINO de la flor y qué elemento reproduce?",
-          options: [
-            "El pistilo, que produce óvulos.",
-            "La corola, que produce néctar.",
-            "Los estambres, que constan de filamento y antera, donde se produce el polen.",
-            "El cáliz, que produce semillas desnudas."
+          type: "text_input",
+          question: "4. Relaciona cada descripción con las 4 partes de una flor completa escribiendo su nombre exacto:",
+          inputs: [
+            { label: "Formado por hojitas verdes llamadas sépalos", placeholder: "Parte de la flor...", accepted: ["cáliz", "caliz", "el cáliz", "el caliz"] },
+            { label: "Compuesta por hojas de colores llamadas pétalos", placeholder: "Parte de la flor...", accepted: ["corola", "la corola"] },
+            { label: "Órgano masculino de la flor donde se forma el polen", placeholder: "Parte de la flor...", accepted: ["estambres", "estambre", "los estambres", "el estambre"] },
+            { label: "Órgano femenino con forma de botella que guarda los óvulos", placeholder: "Parte de la flor...", accepted: ["pistilo", "el pistilo"] }
           ],
-          correct: 2,
-          explanation: "¡Correcto! Los estambres son los órganos reproductores masculinos; en sus extremos ensanchados (las anteras) se forman miles de diminutos granos de polen."
+          wordBank: ["Cáliz", "Corola", "Estambres", "Pistilo", "Limbo", "Frondes"],
+          explanation: "Una flor completa tiene: cáliz (sépalos), corola (pétalos), estambres (órgano masculino) y pistilo (órgano femenino)."
         },
         {
           id: "pb-5",
-          question: "En la clasificación de las plantas, ¿qué rasgo distingue a las ANGIOSPERMAS de las GIMNOSPERMAS?",
-          options: [
-            "Las angiospermas tienen flores vistosas y semillas protegidas en frutos; las gimnospermas no producen frutos y sus semillas se forman en piñas o conos.",
-            "Las angiospermas no tienen hojas y las gimnospermas no tienen raíces.",
-            "Las angiospermas se reproducen por esporas y las gimnospermas por huevos.",
-            "Las gimnospermas son siempre hierbas acuáticas y las angiospermas solo árboles secos."
+          type: "fill_blanks",
+          question: "5. Completa el texto sobre la reproducción sexual de las plantas con semillas:",
+          template: "En los estambres se produce el {0}. Cuando llega al pistilo y fecunda el óvulo, el ovario madura y se transforma en el {1}, mientras que el óvulo se transforma en la {2}. Esta guarda en su interior una plantita muy pequeña llamada {3} y reservas nutritivas.",
+          blanks: [
+            { placeholder: "polvo...", accepted: ["polen", "el polen"] },
+            { placeholder: "estructura...", accepted: ["fruto", "el fruto"] },
+            { placeholder: "estructura...", accepted: ["semilla", "la semilla"] },
+            { placeholder: "plantita...", accepted: ["embrión", "embrion", "el embrión", "el embrion"] }
           ],
-          correct: 0,
-          explanation: "¡Respuesta de 10! Las angiospermas son las plantas con flor típica y fruto (como el manzano o el almendro). Las gimnospermas tienen hojas perennes (acículas/escamas) y semillas desnudas agrupadas en piñas leñosas (como el pino o el cedro)."
+          wordBank: ["polen", "fruto", "semilla", "embrión", "espora", "sépalo"],
+          explanation: "¡Regla de oro! Polen -> fecundación -> el ovario se transforma en fruto y el óvulo en semilla (que contiene el embrión y alimento)."
         },
         {
           id: "pb-6",
-          question: "¿Qué afirmación sobre los HELECHOS y MUSGOS es totalmente CORRECTA?",
+          type: "multiple_choice",
+          question: "6. ¡Cuidado con la trampa de examen! Señala cuál de estas cuatro afirmaciones sobre flores y frutos es FALSA:",
           options: [
-            "Son plantas con semillas que dan frutos de cáscara dura.",
-            "Son plantas sin flores ni semillas que se reproducen mediante esporas.",
-            "Los musgos tienen troncos leñosos de más de 3 metros de altura.",
-            "Los helechos dan flores rojas muy aromáticas en primavera."
+            "En las anteras de los estambres se produce el polen.",
+            "El ovario fecundado madura y se transforma en el fruto que protege las semillas.",
+            "Los frutos secos son jugosos porque acumulan gran cantidad de agua en su interior.",
+            "La semilla contiene en su interior un embrión y alimento para germinar."
           ],
-          correct: 1,
-          explanation: "¡Impecable! Tanto los musgos como los helechos son plantas sin flores ni semillas; su reproducción se efectúa a través de esporas microscópicas."
+          correct: 2,
+          explanation: "¡Trampa detectada! Los frutos secos NO son jugosos: tienen paredes duras y muy poca agua (nuez, almendra). Los frutos jugosos con mucha agua son los carnosos."
         },
         {
           id: "pb-7",
-          question: "¿Qué gas es expulsado a la atmósfera por las hojas durante la fotosíntesis?",
-          options: [
-            "Oxígeno (O2).",
-            "Dióxido de carbono (CO2).",
-            "Metano.",
-            "Nitrógeno líquido."
+          type: "text_input",
+          question: "7. Lee las siguientes características y escribe a qué grupo de plantas se refiere cada una (angiospermas, gimnospermas, helechos o musgos):",
+          inputs: [
+            { label: "Plantas muy pequeñas y sencillas sin semillas ni vasos desarrollados", placeholder: "Grupo...", accepted: ["musgos", "musgo", "los musgos"] },
+            { label: "No producen frutos y sus semillas se forman en piñas", placeholder: "Grupo...", accepted: ["gimnospermas", "gimnosperma", "las gimnospermas"] },
+            { label: "Tienen hojas grandes llamadas frondes y no tienen semillas", placeholder: "Grupo...", accepted: ["helechos", "helecho", "los helechos"] },
+            { label: "Tienen flores vistosas y producen frutos con las semillas dentro", placeholder: "Grupo...", accepted: ["angiospermas", "angiosperma", "las angiospermas"] }
           ],
-          correct: 0,
-          explanation: "¡Exacto! El oxígeno es el gas residual generado en la fotosíntesis y desprendido al aire, elemento vital para la respiración de los seres vivos heterótrofos."
+          wordBank: ["musgos", "helechos", "gimnospermas", "angiospermas"],
+          explanation: "Musgos y helechos se reproducen por esporas; gimnospermas tienen semillas en piñas; angiospermas tienen flores completas y frutos."
         },
         {
           id: "pb-8",
-          question: "Identifica la afirmación FALSA acerca de las flores y los frutos:",
-          options: [
-            "En los estambres se produce el polen.",
-            "El ovario madura tras la fecundación y se transforma en el fruto.",
-            "Los frutos secos son siempre jugosos porque acumulan gran cantidad de agua en su interior.",
-            "La semilla contiene en su interior un embrión vivo y reservas nutritivas."
+          type: "text_input",
+          question: "8. Responde con precisión a estas dos preguntas cortas del tema:",
+          inputs: [
+            { label: "¿Qué gas fundamental para los animales producen las plantas durante la fotosíntesis?", placeholder: "Escribe el gas...", accepted: ["oxígeno", "oxigeno", "el oxígeno", "el oxigeno", "o2"] },
+            { label: "¿En qué función vital nos basamos principalmente para clasificar las plantas (con o sin semillas)?", placeholder: "Escribe la función...", accepted: ["reproducción", "reproduccion", "la reproducción", "la reproduccion", "función de reproducción"] }
           ],
-          correct: 2,
-          explanation: "¡Falsa descubierta! Los frutos secos NO son jugosos ni tienen mucha agua en su interior; por el contrario, sus paredes son secas, duras y leñosas (como en la almendra o la avellana). Los jugosos con agua son los frutos carnosos."
+          wordBank: ["oxígeno", "dióxido de carbono", "reproducción", "nutrición", "relación"],
+          explanation: "Las plantas liberan oxígeno durante la fotosíntesis y se clasifican según su función de reproducción (con semillas o por esporas)."
         },
         {
           id: "pb-9",
-          question: "Ordena cronológicamente los 5 momentos clave en la nutrición de una planta:",
+          type: "multiple_choice",
+          question: "9. Ordena cronológicamente los 5 momentos clave en la nutrición de una planta:",
           options: [
-            "1. Absorción de savia bruta -> 2. Transporte por el tallo -> 3. Fotosíntesis en hojas -> 4. Creación de savia elaborada -> 5. Distribución por toda la planta.",
+            "1. Absorción de savia bruta -> 2. Transporte por el tallo -> 3. Captación de luz solar y CO2 -> 4. Transformación en savia elaborada -> 5. Distribución por toda la planta.",
             "1. Fotosíntesis -> 2. Absorción de savia elaborada -> 3. Formación de polen -> 4. Caída de hojas -> 5. Subida de savia bruta.",
             "1. Distribución de savia elaborada -> 2. Absorción de tierra -> 3. Respiración -> 4. Producción de piñas -> 5. Fotosíntesis.",
             "1. Transporte -> 2. Distribución -> 3. Absorción -> 4. Evaporación -> 5. Fecundación."
           ],
           correct: 0,
-          explanation: "¡Orden perfecto! Primero las raíces absorben agua y sales (savia bruta), luego sube por el tallo hasta las hojas, allí con la luz solar y el CO2 ocurre la fotosíntesis creando savia elaborada, y finalmente esta se distribuye a todos los órganos vegetales."
+          explanation: "¡Orden perfecto! Raíz absorbe agua/sales (savia bruta) -> tallo transporta -> hojas captan luz y CO2 -> fotosíntesis crea savia elaborada -> reparto a toda la planta."
         },
         {
           id: "pb-10",
-          question: "Nombra al menos tres utilidades fundamentales de las plantas para la vida humana y la sociedad:",
+          type: "multiple_choice",
+          question: "10. Selecciona la opción que recoge tres utilidades fundamentales de las plantas para las personas:",
           options: [
-            "Alimentación directa (frutas, verduras, cereales), producción de oxígeno y obtención de madera, papel y medicinas.",
-            "Solo sirven para poner flores en jarrones los domingos.",
-            "Exclusivamente para dar sombra a los automóviles aparcados.",
-            "Únicamente para alimentar a las hormigas del campo."
+            "Alimentación directa (frutas, verduras, cereales), producción de oxígeno y obtención de materias primas y medicamentos (madera, papel, algodón, manzanilla).",
+            "Solo sirven para decorar jarrones los fines de semana.",
+            "Exclusivamente para dar sombra a los coches aparcados en verano.",
+            "Únicamente para que aniden los pájaros en primavera."
           ],
           correct: 0,
-          explanation: "¡Magnífica respuesta! Las plantas nos nutren (frutas, verduras, harinas), oxigenan el planeta, proporcionan materias primas indispensables (madera, algodón, celulosa para papel) y sustancias curativas para elaborar medicamentos."
+          explanation: "¡Excelente! Las plantas son vitales: aportan oxígeno, alimentos, materiales (madera, papel, fibras textiles) y principios medicinales."
         }
       ]
     }
   },
 
   // ---------------------------------------------------------------------------
-  // BANCO EXTENDIDO PARA EL DESAFÍO EXPRESS (ALEATORIO INFINITO)
+  // BANCO EXTENDIDO PARA EL DESAFÍO EXPRESS (22 PREGUNTAS VARIADAS)
   // ---------------------------------------------------------------------------
   expressQuestions: [
     {
       q: "¿Cómo se llama el rabillo que une la lámina de la hoja con la rama?",
-      options: ["Peciolo", "Limbo", "Estambre", "Cáliz"],
-      correct: 0,
+      options: ["Limbo", "Peciolo", "Estambre", "Cáliz"],
+      correct: 1,
       exp: "El peciolo es el rabillo vegetal que conecta el limbo de la hoja con el tallo."
     },
     {
-      q: "¿En qué cara de la hoja se encuentran habitualmente los estomas para respirar?",
-      options: ["En el envés (cara inferior)", "En el haz (cara superior)", "En la punta de la espina", "En la corteza de la raíz"],
-      correct: 0,
-      exp: "Los estomas están en el envés (cara inferior) para estar protegidos del sol directo y evitar que la planta pierda demasiada agua."
+      q: "¿En qué cara de la hoja se encuentran habitualmente los estomas para intercambiar gases?",
+      options: ["En el haz (cara superior)", "En la punta de la espina", "En el envés (cara inferior)", "En la corteza de la raíz"],
+      correct: 2,
+      exp: "Los estomas están principalmente en el envés (cara inferior) para estar protegidos del sol directo y evitar que la planta pierda demasiada agua."
     },
     {
       q: "El roble y el naranjo son árboles. ¿Qué tipo de tallo tienen?",
@@ -763,95 +781,138 @@ const SCIENCE_DATA = {
     },
     {
       q: "¿Qué parte de la planta es la encargada de fabricar la savia elaborada?",
-      options: ["Las hojas", "Las raíces profundas", "La corteza del árbol", "Los pétalos marchitos"],
-      correct: 0,
+      options: ["Las raíces profundas", "La corteza del árbol", "Los pétalos marchitos", "Las hojas"],
+      correct: 3,
       exp: "Las hojas son los laboratorios de la fotosíntesis donde se elabora el alimento de la planta."
     },
     {
-      q: "Las esporas de los helechos se encuentran agrupadas en unos puntitos marrones en el envés llamados...",
-      options: ["Soros", "Estambres", "Cálices", "Sépalos"],
-      correct: 0,
+      q: "Las esporas de los helechos se guardan en unos puntitos marrones en el envés llamados...",
+      options: ["Estambres", "Soros", "Cálices", "Sépalos"],
+      correct: 1,
       exp: "Los soros son los pequeños saquitos marrones del envés de los frondes donde maduran las esporas."
     },
     {
       q: "¿Cuál de estos árboles produce semillas en piñas y tiene hojas en forma de aguja?",
-      options: ["El pino", "El manzano", "La palmera datilera", "El cerezo"],
-      correct: 0,
-      exp: "El pino es una gimnosperma con acículas en forma de aguja y semillas desnudas dentro de piñas."
+      options: ["El manzano", "El cerezo", "El pino", "El almendro"],
+      correct: 2,
+      exp: "El pino es una gimnosperma con hojas en forma de aguja (acículas) y semillas desnudas dentro de piñas."
     },
     {
-      q: "¿Qué parte de la flor se encarga de proteger al capullo antes de abrirse?",
+      q: "¿Qué parte de la flor protege al capullo antes de abrirse?",
       options: ["Los sépalos (que forman el cáliz)", "Los pétalos de la corola", "El estigma del pistilo", "El polen de la antera"],
       correct: 0,
       exp: "Los sépalos son las pequeñas hojas verdes que envuelven y cuidan la flor tierna antes de su apertura."
     },
     {
       q: "¿Qué fruto de los siguientes es CARNOSO?",
-      options: ["El melocotón", "La avellana", "La nuez", "La castaña"],
-      correct: 0,
+      options: ["La avellana", "La nuez", "El melocotón", "La castaña"],
+      correct: 2,
       exp: "El melocotón es carnoso porque posee una pulpa tierna muy jugosa cargada de agua y azúcares."
     },
     {
-      q: "¿Qué gas absorben las hojas de la atmósfera durante el día para hacer la fotosíntesis?",
-      options: ["Dióxido de carbono (CO2)", "Gas butano", "Oxígeno puro", "Monóxido de plomo"],
-      correct: 0,
-      exp: "Toman dióxido de carbono (CO2) del aire y devuelven oxígeno limpio."
+      q: "¿Qué gas absorben las hojas del aire durante el día para hacer la fotosíntesis?",
+      options: ["Gas helio", "Oxígeno puro", "Nitrógeno líquido", "Dióxido de carbono (CO2)"],
+      correct: 3,
+      exp: "Durante la fotosíntesis, las hojas toman dióxido de carbono (CO2) del aire y devuelven oxígeno limpio."
     },
     {
       q: "¿Cómo se llama la pequeña plantita en miniatura que duerme protegida dentro de una semilla?",
-      options: ["Embrión", "Pistilo", "Limbo", "Yema"],
-      correct: 0,
+      options: ["Pistilo", "Embrión", "Limbo", "Yema"],
+      correct: 1,
       exp: "El embrión es el ser vivo en miniatura que empezará a crecer cuando la semilla germine."
     },
     {
       q: "El algodón con el que se tejen camisetas suaves procede de...",
       options: ["Las fibras que envuelven las semillas de la planta del algodón", "La corteza del pino", "Las raíces de la lechuga", "La savia bruta del roble"],
       correct: 0,
-      exp: "El algodón es una fibra vegetal pura que rodea a las semillas de la planta de algodón para dispersarlas."
+      exp: "El algodón es una fibra vegetal pura que rodea a las semillas de la planta de algodón."
     },
     {
       q: "¿A qué reino biológico pertenecen los pinos, helechos, musgos y rosales?",
-      options: ["Reino de las Plantas (Vegetal)", "Reino de los Hongos", "Reino Animal", "Reino Protoctista"],
-      correct: 0,
-      exp: "Pertenecen al reino de las Plantas: son pluricelulares, autótrofas y no pueden desplazarse por sí mismas."
+      options: ["Reino de los Hongos", "Reino Animal", "Reino de las Plantas", "Reino Protoctista"],
+      correct: 2,
+      exp: "Pertenecen al reino de las Plantas: son pluricelulares, autótrofas y viven fijas al suelo."
     },
     {
-      q: "Si una planta tiene ramas que nacen desde el mismo suelo y no tiene un tronco alto, es...",
-      options: ["Un arbusto", "Un árbol gigante", "Una planta flotante", "Un hongo"],
-      correct: 0,
-      exp: "Es un arbusto (como el romero o el tomillo), caracterizado por ramificarse desde la misma base."
+      q: "Si una planta tiene tallo leñoso pero sus ramas nacen desde el mismo suelo sin un tronco alto, es...",
+      options: ["Un árbol gigante", "Una hierba flexible", "Un hongo", "Un arbusto"],
+      correct: 3,
+      exp: "Es un arbusto (como el romero o la jara), caracterizado por ramificarse desde la misma base."
     },
     {
       q: "¿Qué líquido nutritivo viaja desde las hojas hacia toda la planta para alimentarla?",
-      options: ["Savia elaborada", "Savia bruta", "Agua destilada", "Aceite de oliva"],
-      correct: 0,
-      exp: "La savia elaborada es el alimento ya transformado que reparte energía por todos los rincones de la planta."
+      options: ["Savia bruta", "Savia elaborada", "Agua destilada", "Clorofila"],
+      correct: 1,
+      exp: "La savia elaborada es el alimento ya transformado que reparte energía por toda la planta."
     },
     {
-      q: "¿Quién transporta el polen en las plantas polinizadas por entomofilia?",
-      options: ["Insectos como abejas y mariposas", "Los peces del río", "Los topos subterráneos", "Las piedras del camino"],
+      q: "Durante la polinización por insectos, ¿qué animales ayudan a transportar el polen de flor en flor?",
+      options: ["Abejas y mariposas", "Peces de río", "Topos subterráneos", "Lombrices de tierra"],
       correct: 0,
-      exp: "Las abejas, mariposas y abejorros transportan el polen pegado a su cuerpo de flor en flor."
+      exp: "Las abejas, mariposas y abejorros buscan néctar y transportan el polen pegado a su cuerpo hasta otras flores."
+    },
+    {
+      q: "¿En qué momento del día respiran las plantas?",
+      options: ["Solo por la mañana", "Solo por la noche", "Día y noche, de forma continua", "Únicamente cuando llueve"],
+      correct: 2,
+      exp: "Como todo ser vivo, las plantas respiran día y noche tomando oxígeno y expulsando CO2, aunque de día producen mucho más oxígeno con la fotosíntesis."
+    },
+    {
+      q: "¿Cómo se llaman las hojas grandes y muy divididas características de los helechos?",
+      options: ["Acículas", "Frondes", "Sépalos", "Pelos absorbentes"],
+      correct: 1,
+      exp: "Las hojas de los helechos se llaman frondes y en su envés tienen soros con esporas."
+    },
+    {
+      q: "¿En qué estructura de la flor se transforma el OVARIO tras la fecundación?",
+      options: ["En el pétalo", "En el tallo", "En la raíz", "En el fruto"],
+      correct: 3,
+      exp: "Tras la fecundación, el ovario madura y se transforma en el fruto que protege las semillas."
+    },
+    {
+      q: "¿Cuál de estas plantas pertenece al grupo de las ANGIOSPERMAS?",
+      options: ["El pino piñonero", "El abeto blanco", "El naranjo", "El ciprés"],
+      correct: 2,
+      exp: "El naranjo tiene flores completas (azahar) y sus semillas están encerradas en un fruto (la naranja)."
+    },
+    {
+      q: "¿Qué parte de la raíz permite absorber con eficacia el agua y las sales minerales del suelo?",
+      options: ["Los pelos absorbentes", "Los pétalos", "Los estomas", "Las anteras"],
+      correct: 0,
+      exp: "Los pelos absorbentes multiplican la superficie de la raíz para absorber agua y sales minerales."
+    },
+    {
+      q: "¿Cómo ayuda una cubierta vegetal densa a cuidar las laderas de las montañas?",
+      options: ["Vuelve las piedras más ligeras", "Sus raíces sujetan la tierra evitando la erosión", "Impide que llueva", "Hace que desaparezcan los insectos"],
+      correct: 1,
+      exp: "Las raíces actúan como una red que retiene la tierra fértil frente a lluvias torrenciales y viento."
+    },
+    {
+      q: "¿Cuál de estos cuatro alimentos es un FRUTO SECO?",
+      options: ["La cereza", "La naranja", "El tomate", "La avellana"],
+      correct: 3,
+      exp: "La avellana tiene cáscara dura y muy poca agua en su interior; es un fruto seco."
     }
   ],
 
   // ---------------------------------------------------------------------------
-  // MINI-JUEGOS ARCADE BOTÁNICOS
+  // MINI-JUEGOS ARCADE BOTÁNICOS (30+ ÍTEMS Y FOTOSÍNTESIS)
   // ---------------------------------------------------------------------------
   arcade: {
-    // Clasificador Botánico Rápido
     classifierItems: [
-      // 1. Por Tipo de Planta (Musgo, Helecho, Gimnosperma, Angiosperma)
-      { name: "Pino Piñonero", category: "Gimnosperma", hint: "Tiene piñas y hojas en aguja", icon: "🌲" },
+      // 1. Por Tipo de Planta (10 ítems: Musgo, Helecho, Gimnosperma, Angiosperma)
+      { name: "Pino piñonero", category: "Gimnosperma", hint: "Tiene piñas y hojas en aguja", icon: "🌲" },
       { name: "Musgo común", category: "Musgo", hint: "Diminuto, sobre rocas húmedas", icon: "🌱" },
       { name: "Helecho de ribera", category: "Helecho", hint: "Hojas grandes llamadas frondes", icon: "🌿" },
       { name: "Tomatera de huerto", category: "Angiosperma", hint: "Flor amarilla y fruto jugoso", icon: "🍅" },
       { name: "Abeto blanco", category: "Gimnosperma", hint: "Árbol de montaña con piñas", icon: "🎄" },
       { name: "Manzano", category: "Angiosperma", hint: "Flores blancas y manzanas dulces", icon: "🍏" },
-      { name: "Ciprés de jardín", category: "Gimnosperma", hint: "Hojas en forma de escama y piñas redondeadas", icon: "🌲" },
-      { name: "Amapola silvestre", category: "Angiosperma", hint: "Grandes pétalos rojos y cápsula con semillas", icon: "🌺" },
+      { name: "Ciprés de jardín", category: "Gimnosperma", hint: "Hojas en forma de escama y piñas", icon: "🌲" },
+      { name: "Amapola silvestre", category: "Angiosperma", hint: "Pétalos rojos y cápsula con semillas", icon: "🌺" },
+      { name: "Helecho real de arroyo", category: "Helecho", hint: "Soros con esporas en el envés", icon: "🌿" },
+      { name: "Musgo de tronco sombrío", category: "Musgo", hint: "Sin flores, absorbe humedad por toda su superficie", icon: "🌱" },
 
-      // 2. Por Fruto (Carnoso vs Seco)
+      // 2. Por Fruto (10 ítems: Carnoso vs Seco)
       { name: "Nuez de nogal", fruitType: "Seco", hint: "Cáscara leñosa muy dura", icon: "🥜" },
       { name: "Naranja dulce", fruitType: "Carnoso", hint: "Pulpa jugosa llena de zumo", icon: "🍊" },
       { name: "Almendra", fruitType: "Seco", hint: "Cáscara dura y poca agua", icon: "🌰" },
@@ -860,12 +921,20 @@ const SCIENCE_DATA = {
       { name: "Uva moscatel", fruitType: "Carnoso", hint: "Baya jugosa y dulce", icon: "🍇" },
       { name: "Castaña", fruitType: "Seco", hint: "Se asa en otoño, cáscara dura", icon: "🌰" },
       { name: "Cereza", fruitType: "Carnoso", hint: "Rojita, jugosa y dulce", icon: "🍒" },
+      { name: "Pistacho", fruitType: "Seco", hint: "Cáscara abierta dura y poca agua", icon: "🥜" },
+      { name: "Sandía de verano", fruitType: "Carnoso", hint: "Pulpa roja muy rica en agua", icon: "🍉" },
 
-      // 3. Por Tallo (Herbáceo vs Leñoso)
+      // 3. Por Tallo (10 ítems: Herbáceo vs Leñoso)
       { name: "Roble centenario", stemType: "Leñoso", hint: "Tronco ancho de madera resistente", icon: "🌳" },
       { name: "Brizna de césped", stemType: "Herbáceo", hint: "Verde, blanda y flexible", icon: "🌾" },
       { name: "Romero aromático", stemType: "Leñoso", hint: "Arbusto leñoso con ramitas duras", icon: "🌿" },
-      { name: "Trigo dorado", stemType: "Herbáceo", hint: "Tallo fino de hierba", icon: "🌾" }
+      { name: "Trigo dorado", stemType: "Herbáceo", hint: "Tallo fino de hierba", icon: "🌾" },
+      { name: "Encina mediterránea", stemType: "Leñoso", hint: "Árbol con tronco duro y bellotas", icon: "🌳" },
+      { name: "Margarita del prado", stemType: "Herbáceo", hint: "Tallo verde fino que se dobla fácil", icon: "🌼" },
+      { name: "Jara de monte", stemType: "Leñoso", hint: "Arbusto ramificado desde el suelo", icon: "🌿" },
+      { name: "Amapola del campo", stemType: "Herbáceo", hint: "Hierba tierna y flexible", icon: "🌺" },
+      { name: "Almendro en flor", stemType: "Leñoso", hint: "Árbol frutal de tronco leñoso", icon: "🌸" },
+      { name: "Trébol de cuatro hojas", stemType: "Herbáceo", hint: "Pequeña hierba blanda", icon: "☘️" }
     ],
 
     // Desafío de Ordenar la Fotosíntesis (5 pasos)
@@ -958,21 +1027,21 @@ const SCIENCE_DATA = {
       title: "2. La Nutrición y Fotosíntesis",
       points: [
         "**Savia bruta:** agua + sales minerales tomadas de la tierra por las raíces.",
-        "**Fotosíntesis:** ocurre en las hojas con luz del sol + clorofila verde + dióxido de carbono ($CO_2$) + savia bruta.",
+        "**Fotosíntesis:** ocurre en las hojas con luz del sol + clorofila verde + dióxido de carbono (CO<sub>2</sub>) + savia bruta.",
         "**Savia elaborada:** alimento nutritivo con azúcares obtenido tras la fotosíntesis, repartido por toda la planta.",
-        "**Gas expulsado:** la fotosíntesis libera **oxígeno ($O_2$)** limpio a la atmósfera.",
-        "**Respiración:** las plantas respiran día y noche (toman $O_2$ y desprenden $CO_2$), pero de día producen mucho más oxígeno del que consumen."
+        "**Gas expulsado:** la fotosíntesis libera **oxígeno (O<sub>2</sub>)** limpio a la atmósfera.",
+        "**Respiración:** las plantas respiran día y noche (toman O<sub>2</sub> y desprenden CO<sub>2</sub>), pero de día producen mucho más oxígeno del que consumen."
       ]
     },
     {
       title: "3. Clasificación de las Plantas",
       points: [
         "**Sin semillas (por esporas):**",
-        "  - *Musgos:* diminutos, sin vasos complejos, sobre rocas húmedas y umbrías.",
-        "  - *Helechos:* mayores, hojas grandes llamadas frondes con soros en el envés.",
+        "**Musgos:** diminutos, sin vasos complejos, sobre rocas húmedas y umbrías.",
+        "**Helechos:** mayores, hojas grandes llamadas *frondes* con *soros* en el envés.",
         "**Con semillas:**",
-        "  - *Gimnospermas:* semillas desnudas en **piñas/conos**, hojas en acículas/escamas perennes (pinos, abetos, cipreses). Sin frutos carnosos.",
-        "  - *Angiospermas:* flores verdaderas y semillas protegidas dentro de un **fruto** (manzano, tomatera, trigo, encina)."
+        "**Gimnospermas:** semillas desnudas en **piñas/conos**, hojas en acículas o escamas perennes (pinos, abetos, cipreses). Sin frutos carnosos.",
+        "**Angiospermas:** flores verdaderas y semillas protegidas dentro de un **fruto** (manzano, tomatera, trigo, encina)."
       ]
     },
     {
